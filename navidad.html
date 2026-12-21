@@ -59,7 +59,6 @@ h1 span{color:#850e17}
 
 #scene{
     width:min(100%,520px);
-    height:min( sixty, 440px);
     height:440px;
     position:relative;
     touch-action:none;
@@ -108,6 +107,7 @@ h1 span{color:#850e17}
 </head>
 
 <body>
+
 <div class="top">PROJECT CHRISTMAS · 2026</div>
 
 <main class="page">
@@ -134,14 +134,15 @@ const instruction=document.getElementById('instruction');
 const scene=new THREE.Scene();
 scene.background=new THREE.Color('#f1f0ed');
 
-const camera=new THREE.PerspectiveCamera(35,1,0.1,100);
-camera.position.set(5,4.2,7);
-camera.lookAt(0,1.3,0);
+const camera=new THREE.PerspectiveCamera(35,1,.1,100);
+camera.position.set(6,5.1,8);
+camera.lookAt(0,1.65,0);
 
 const renderer=new THREE.WebGLRenderer({
     antialias:true,
     alpha:false
 });
+
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -195,7 +196,7 @@ const black=new THREE.MeshStandardMaterial({
     roughness:.25
 });
 
-/* GRUPO DEL REGALO */
+/* REGALO */
 
 const gift=new THREE.Group();
 scene.add(gift);
@@ -205,14 +206,16 @@ function rounded(parent,w,h,d,material,x,y,z,r=.04){
         new RoundedBoxGeometry(w,h,d,4,r),
         material
     );
+
     mesh.position.set(x,y,z);
     mesh.castShadow=true;
     mesh.receiveShadow=true;
     parent.add(mesh);
+
     return mesh;
 }
 
-/* CAJA HUECA: BASE Y CUATRO PAREDES */
+/* CAJA */
 
 const W=2.5;
 const D=2.5;
@@ -226,17 +229,15 @@ rounded(gift,W,H,wall,red,0,H/2,D/2-wall/2,.04);
 rounded(gift,wall,H,D-2*wall,red,-W/2+wall/2,H/2,0,.04);
 rounded(gift,wall,H,D-2*wall,red,W/2-wall/2,H/2,0,.04);
 
-/* INTERIOR */
-
 rounded(gift,2.15,.025,2.15,darkRed,0,.2,0,.02);
 
-/* CINTAS EXTERIORES */
+/* CINTAS */
 
 rounded(gift,.34,H,.035,gold,0,H/2,D/2+.02);
 rounded(gift,.035,H,.34,gold,W/2+.02,H/2,0);
 rounded(gift,.34,.035,D,gold,0,.2,0);
 
-/* TAPA CON BISAGRA */
+/* TAPA */
 
 const hinge=new THREE.Group();
 hinge.position.set(0,H,-D/2);
@@ -253,22 +254,28 @@ hinge.add(bow);
 
 function bowLoop(side){
     const points=[];
+
     for(let i=0;i<=100;i++){
         const t=i/100*Math.PI*2;
+
         points.push(new THREE.Vector3(
             side*(.35+.35*Math.cos(t)),
             .15+.09*Math.sin(t*2),
             .25*Math.sin(t)
         ));
     }
+
     const curve=new THREE.CatmullRomCurve3(points,true);
+
     const mesh=new THREE.Mesh(
         new THREE.TubeGeometry(curve,100,.085,12,true),
         gold
     );
+
     mesh.castShadow=true;
     bow.add(mesh);
 }
+
 bowLoop(-1);
 bowLoop(1);
 
@@ -276,28 +283,49 @@ const knot=new THREE.Mesh(
     new THREE.SphereGeometry(.16,24,20),
     gold
 );
+
 knot.position.set(0,.16,0);
 bow.add(knot);
 
-/* OBJETOS DEL REGALO */
+/* ÓRBITA DE OBJETOS */
 
-const objects=new THREE.Group();
-gift.add(objects);
+const orbit=new THREE.Group();
+gift.add(orbit);
+
+/* ANILLO DORADO DECORATIVO */
+
+const ring=new THREE.Mesh(
+    new THREE.TorusGeometry(1.85,.012,8,100),
+    gold
+);
+
+ring.rotation.x=Math.PI/2;
+ring.position.y=2.65;
+orbit.add(ring);
+
+/* OBJETOS */
+
+const objects=[];
 
 function makeClickable(group,url,label){
     group.userData.destination=url;
     group.userData.label=label;
-    objects.add(group);
+
+    orbit.add(group);
+    objects.push(group);
+
     return group;
 }
 
 /* AURICULARES */
 
 const headphones=new THREE.Group();
+
 const headBand=new THREE.Mesh(
     new THREE.TorusGeometry(.42,.065,16,64,Math.PI),
     black
 );
+
 headBand.rotation.z=Math.PI;
 headBand.position.y=.48;
 headphones.add(headBand);
@@ -307,6 +335,7 @@ for(const side of [-1,1]){
         new THREE.CylinderGeometry(.16,.16,.13,32),
         black
     );
+
     cup.rotation.x=Math.PI/2;
     cup.position.set(side*.42,.43,0);
     headphones.add(cup);
@@ -315,12 +344,16 @@ for(const side of [-1,1]){
         new THREE.CylinderGeometry(.12,.12,.14,32),
         gold
     );
+
     cushion.rotation.x=Math.PI/2;
     cushion.position.set(side*.42,.43,.08);
     headphones.add(cushion);
 }
-headphones.position.set(-.65,1.05,.1);
+
+headphones.scale.setScalar(1.15);
+headphones.position.set(-1.85,2.65,0);
 headphones.rotation.y=-.3;
+
 makeClickable(headphones,'auriculares.html','AURICULARES');
 
 /* CÁMARA */
@@ -333,6 +366,7 @@ const lens=new THREE.Mesh(
     new THREE.CylinderGeometry(.2,.2,.18,40),
     gold
 );
+
 lens.rotation.x=Math.PI/2;
 lens.position.set(0,0,.24);
 cameraItem.add(lens);
@@ -345,14 +379,16 @@ const glass=new THREE.Mesh(
         roughness:.12
     })
 );
+
 glass.rotation.x=Math.PI/2;
 glass.position.set(0,0,.35);
 cameraItem.add(glass);
 
 rounded(cameraItem,.2,.1,.12,gold,-.22,.3,0,.02);
 
-cameraItem.position.set(.65,1.05,.05);
+cameraItem.position.set(0,2.65,1.85);
 cameraItem.rotation.y=-.4;
+
 makeClickable(cameraItem,'camara.html','CÁMARA');
 
 /* CARTA */
@@ -369,12 +405,20 @@ const seal=new THREE.Mesh(
     new THREE.SphereGeometry(.09,24,16),
     red
 );
+
 seal.position.set(0,-.32,.05);
 letter.add(seal);
 
-letter.position.set(0,1.05,-.65);
+letter.position.set(1.85,2.65,0);
 letter.rotation.set(-.15,.2,-.12);
+
 makeClickable(letter,'carta.html','CARTA');
+
+/* LUZ DE LOS OBJETOS */
+
+const glow=new THREE.PointLight(0xffc477,0,7);
+glow.position.set(0,2.7,0);
+gift.add(glow);
 
 /* SUELO */
 
@@ -382,6 +426,7 @@ const floor=new THREE.Mesh(
     new THREE.PlaneGeometry(100,100),
     new THREE.ShadowMaterial({opacity:.16})
 );
+
 floor.rotation.x=-Math.PI/2;
 floor.position.y=-.03;
 floor.receiveShadow=true;
@@ -392,56 +437,67 @@ scene.add(floor);
 let opened=false;
 let targetLid=0;
 let currentLid=0;
+
 let rotation=0;
 let dragging=false;
 let moved=false;
 let previousX=0;
-let previousY=0;
 let pointerDown=false;
 
-objects.visible=false;
+orbit.visible=false;
 
-/* ABRIR REGALO */
+/* ABRIR Y CERRAR */
 
 function toggleGift(){
     opened=!opened;
+
     targetLid=opened?-1.65:0;
-    objects.visible=opened;
+    orbit.visible=opened;
 
     instruction.textContent=opened
-        ?'TOCÁ UN OBJETO PARA DESCUBRIR SU SORPRESA · ARRASTRÁ PARA GIRAR'
+        ?'SELECCIONÁ UN OBJETO · ARRASTRÁ PARA GIRAR LA ÓRBITA'
         :'TOCÁ EL REGALO PARA ABRIRLO · ARRASTRÁ PARA GIRARLO';
 }
 
-/* INTERACCIÓN 3D */
+/* SELECCIÓN */
 
 const raycaster=new THREE.Raycaster();
 const pointer=new THREE.Vector2();
 
 function getObject(event){
     const rect=renderer.domElement.getBoundingClientRect();
+
     pointer.x=((event.clientX-rect.left)/rect.width)*2-1;
     pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;
+
     raycaster.setFromCamera(pointer,camera);
 
-    const hits=raycaster.intersectObjects(objects.children,true);
+    const hits=raycaster.intersectObjects(objects,true);
 
     for(const hit of hits){
         let current=hit.object;
-        while(current && current.parent!==objects){
+
+        while(current && !objects.includes(current)){
             current=current.parent;
         }
-        if(current?.userData.destination)return current;
+
+        if(current?.userData.destination){
+            return current;
+        }
     }
+
     return null;
 }
+
+/* CONTROLES TÁCTILES */
 
 renderer.domElement.addEventListener('pointerdown',e=>{
     pointerDown=true;
     dragging=true;
     moved=false;
+
     previousX=e.clientX;
-    previousY=e.clientY;
+
     renderer.domElement.setPointerCapture(e.pointerId);
 });
 
@@ -449,30 +505,28 @@ renderer.domElement.addEventListener('pointermove',e=>{
     if(!dragging)return;
 
     const dx=e.clientX-previousX;
-    const dy=e.clientY-previousY;
 
-    if(Math.abs(dx)+Math.abs(dy)>3)moved=true;
+    if(Math.abs(dx)>3)moved=true;
 
     rotation+=dx*.009;
     gift.rotation.y=rotation;
 
     previousX=e.clientX;
-    previousY=e.clientY;
 });
 
 renderer.domElement.addEventListener('pointerup',e=>{
     if(!pointerDown)return;
+
     pointerDown=false;
     dragging=false;
 
     if(!moved){
         if(opened){
             const selected=getObject(e);
+
             if(selected){
                 window.location.href=selected.userData.destination;
-                return;
             }
-            toggleGift();
         }else{
             toggleGift();
         }
@@ -489,10 +543,13 @@ renderer.domElement.addEventListener('pointercancel',()=>{
 function resize(){
     const width=container.clientWidth;
     const height=container.clientHeight;
+
     camera.aspect=width/height;
     camera.updateProjectionMatrix();
+
     renderer.setSize(width,height);
 }
+
 window.addEventListener('resize',resize);
 resize();
 
@@ -511,14 +568,37 @@ function animate(){
     gift.position.y=Math.sin(time*1.2)*.025;
 
     if(opened){
-        headphones.rotation.y+=.004;
-        cameraItem.rotation.y-=.003;
-        letter.rotation.z=Math.sin(time)*.025-.12;
+
+        /* TODA LA ÓRBITA GIRA */
+
+        orbit.rotation.y+=.006;
+
+        /* OBJETOS FLOTANDO */
+
+        headphones.position.y=
+            2.65+Math.sin(time*1.7)*.12;
+
+        cameraItem.position.y=
+            2.65+Math.sin(time*1.7+2)*.12;
+
+        letter.position.y=
+            2.65+Math.sin(time*1.7+4)*.12;
+
+        headphones.rotation.y+=.009;
+        cameraItem.rotation.y-=.006;
+        letter.rotation.z=Math.sin(time)*.04-.12;
+
+        glow.intensity=35+Math.sin(time*2)*8;
+
+    }else{
+        glow.intensity=0;
     }
 
     renderer.render(scene,camera);
 }
+
 animate();
+
 </script>
 </body>
 </html>
