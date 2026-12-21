@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -33,24 +34,9 @@ body{
  transition:opacity .9s;
 }
 
-.loader{
- width:min(76vw,390px);
- text-align:center;
-}
-
-.load-title{
- font-size:11px;
- letter-spacing:5px;
- color:#777;
- margin-bottom:64px;
-}
-
-.track{
- height:5px;
- background:#e8e8e8;
- border-radius:9px;
- position:relative;
-}
+.loader{width:min(76vw,390px);text-align:center}
+.load-title{font-size:11px;letter-spacing:5px;color:#777;margin-bottom:64px}
+.track{height:5px;background:#e8e8e8;border-radius:9px;position:relative}
 
 #fill{
  height:100%;
@@ -70,12 +56,7 @@ body{
  filter:drop-shadow(0 4px 5px #8a720055);
 }
 
-#percent{
- font-size:11px;
- letter-spacing:3px;
- color:#999;
- margin-top:24px;
-}
+#percent{font-size:11px;letter-spacing:3px;color:#999;margin-top:24px}
 
 /* ESCENA */
 #scene{
@@ -108,18 +89,8 @@ body{
  pointer-events:none;
 }
 
-.caption h1{
- font-size:clamp(17px,4vw,25px);
- letter-spacing:4px;
- font-weight:600;
-}
-
-.caption p{
- font-size:9px;
- letter-spacing:3px;
- margin-top:9px;
- color:#d9b99a;
-}
+.caption h1{font-size:clamp(17px,4vw,25px);letter-spacing:4px;font-weight:600}
+.caption p{font-size:9px;letter-spacing:3px;margin-top:9px;color:#d9b99a}
 
 .hint{
  position:absolute;
@@ -135,10 +106,10 @@ body{
  pointer-events:none;
 }
 
-/* CHOCOLATADA */
+/* CHOCOLATADA INTERACTIVA */
 #chocolate{
  position:absolute;
- z-index:3;
+ z-index:5;
  top:16%;
  right:4%;
  width:min(220px,55vw);
@@ -148,20 +119,15 @@ body{
  background:linear-gradient(145deg,#fff4df,#e8cba4);
  color:#59351f;
  text-align:center;
- box-shadow:0 5px 20px #0006;
- pointer-events:none;
+ box-shadow:0 5px 20px #0007;
  animation:chocoFloat 3s ease-in-out infinite;
-}
-
-#chocolate .cup{
- font-size:29px;
- line-height:1.3;
+ pointer-events:auto;
 }
 
 #chocolate p{
  font-size:10px;
  line-height:1.6;
- font-weight:700;
+ font-weight:800;
  letter-spacing:.3px;
 }
 
@@ -171,6 +137,38 @@ body{
  font-size:8px;
  letter-spacing:1px;
  color:#936c48;
+}
+
+.choco-options{
+ display:flex;
+ gap:8px;
+ margin-top:12px;
+}
+
+.choco-options button{
+ flex:1;
+ padding:9px 4px;
+ border:1px solid #a77c4e;
+ border-radius:9px;
+ background:#fffaf0;
+ color:#59351f;
+ font-family:Montserrat,sans-serif;
+ font-size:10px;
+ font-weight:800;
+ cursor:pointer;
+ transition:transform .2s,background .2s;
+}
+
+.choco-options button:active{transform:scale(.94)}
+.choco-options button:hover{background:#f3dfbd}
+
+#chocoResponse{
+ display:none;
+ margin-top:10px;
+ font-size:10px;
+ font-weight:700;
+ line-height:1.6;
+ color:#684328;
 }
 
 @keyframes chocoFloat{
@@ -242,10 +240,7 @@ body{
  transition:.25s;
 }
 
-#panel.visible{
- opacity:1;
- visibility:visible;
-}
+#panel.visible{opacity:1;visibility:visible}
 
 .panel-card{
  position:relative;
@@ -261,17 +256,8 @@ body{
  box-shadow:0 18px 55px #0009;
 }
 
-.panel-card h2{
- font-size:18px;
- letter-spacing:3px;
- margin-bottom:15px;
-}
-
-.panel-card p{
- font-size:12px;
- line-height:1.8;
- color:#e6d1b6;
-}
+.panel-card h2{font-size:18px;letter-spacing:3px;margin-bottom:15px}
+.panel-card p{font-size:12px;line-height:1.8;color:#e6d1b6}
 
 .close-panel{
  position:absolute;
@@ -316,51 +302,23 @@ body{
  border-radius:10px;
 }
 
-.photo-slot:active{
- transform:scale(.96);
-}
-
-#musicAudio{
- width:100%;
- margin-top:15px;
-}
+.photo-slot:active{transform:scale(.96)}
+#musicAudio{width:100%;margin-top:15px}
 
 /* PANTALLAS PEQUEÑAS */
 @media(max-height:650px){
  .caption{top:2%}
  .hint{bottom:2%}
-
- #giftMenu{
-  bottom:2%;
-  gap:9px;
- }
-
- #giftMenu .menu-btn{
-  height:65px;
-  min-height:65px;
-  padding:10px 18px;
-  font-size:18px;
- }
-
- #chocolate{
-  top:13%;
-  width:min(190px,48vw);
-  padding:9px;
- }
-
- .panel-card{
-  max-height:84vh;
- }
+ #giftMenu{bottom:2%;gap:9px}
+ #giftMenu .menu-btn{height:65px;min-height:65px;padding:10px 18px;font-size:18px}
+ #chocolate{top:13%;width:min(190px,48vw);padding:9px}
+ .panel-card{max-height:84vh}
 }
 
 @media(max-width:420px){
- #chocolate{
-  right:3%;
-  width:155px;
- }
-
- #chocolate .cup{font-size:24px}
+ #chocolate{right:3%;width:155px}
  #chocolate p{font-size:9px}
+ .choco-options button{font-size:9px;padding:8px 2px}
 }
 </style>
 </head>
@@ -388,9 +346,15 @@ body{
  </header>
 
  <div id="chocolate">
-  <div class="cup">🥛🍫</div>
-  <p>¿QUIERES CHOCOLATADA MIENTRAS VES ESTO?</p>
-  <small>MADE WITH LOVE ✦</small>
+  <p>¿TE PREPARO UNA CHOCOLATADA?</p>
+  <small>UNA PEQUEÑA SORPRESA NAVIDEÑA ✦</small>
+
+  <div class="choco-options" id="chocoOptions">
+   <button id="chocoYes">SÍ ♡</button>
+   <button id="chocoNo">NO, GRACIAS</button>
+  </div>
+
+  <div id="chocoResponse"></div>
  </div>
 
  <div class="hint" id="hint">
@@ -490,10 +454,7 @@ const darkWood=mat(0x321b13);
 const gold=mat(0xe7bd62,.32,.65);
 
 function cube(w,h,d,material,x,y,z,parent=scene){
- const m=new THREE.Mesh(
-  new THREE.BoxGeometry(w,h,d),
-  material
- );
+ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
  m.position.set(x,y,z);
  m.castShadow=true;
  m.receiveShadow=true;
@@ -544,11 +505,7 @@ for(let i=0;i<22;i++){
   new THREE.SphereGeometry(.025,6,6),
   new THREE.MeshBasicMaterial({color:0xffffff})
  );
- dot.position.set(
-  (Math.random()-.5)*2,
-  (Math.random()-.5)*2.1,
-  .25
- );
+ dot.position.set((Math.random()-.5)*2,(Math.random()-.5)*2.1,.25);
  winGroup.add(dot);
 }
 
@@ -594,7 +551,6 @@ const tree=new THREE.Group();
 tree.position.set(0,0,.25);
 scene.add(tree);
 
-// Giro manual del árbol
 let treeRotation=0;
 let idleRotation=true;
 
@@ -677,50 +633,77 @@ const starGlow=new THREE.PointLight(0xffd65a,1.5,2.5);
 starGlow.position.set(0,6.05,.8);
 tree.add(starGlow);
 
-// ADORNOS
+// ADORNOS: DISTRIBUCIÓN ORDENADA EN ESPIRAL
 const ornamentColors=[0xe7b94f,0xc92c43,0xdce8dc,0x3da978];
 const ornaments=[];
 
-for(let i=0;i<62;i++){
- const y=.9+Math.random()*5.2;
- const radius=Math.max(.16,2*(1-y/6.15))*.91;
- const angle=Math.random()*Math.PI*2;
- const isBulb=i%3===0;
+tiers.forEach((tier,level)=>{
 
- const material=isBulb
-  ?new THREE.MeshStandardMaterial({
-    color:0xffe9a0,
-    emissive:0xffc94d,
-    emissiveIntensity:1.5
-   })
-  :new THREE.MeshStandardMaterial({
-    color:ornamentColors[i%ornamentColors.length],
-    metalness:.5,
-    roughness:.25
-   });
+ const rows=3;
+ const countPerRow=[9,11,13,15][level];
 
- const ball=new THREE.Mesh(
-  new THREE.SphereGeometry(isBulb?.055:.105,12,10),
-  material
- );
+ for(let row=0;row<rows;row++){
 
- ball.position.set(
-  Math.cos(angle)*radius,
-  y,
-  Math.sin(angle)*radius
- );
+  const progress=(row+.5)/rows;
 
- ball.castShadow=true;
- tree.add(ball);
- ornaments.push(ball);
-}
+  const y=
+   tier.y-tier.height/2+.15+
+   progress*(tier.height-.30);
 
+  const coneProgress=(y-(tier.y-tier.height/2))/tier.height;
+
+  const surfaceRadius=
+   tier.bottom+
+   (tier.top-tier.bottom)*coneProgress;
+
+  for(let i=0;i<countPerRow;i++){
+
+   const angle=
+    (i/countPerRow)*Math.PI*2+
+    row*.36+
+    level*.48;
+
+   const radius=surfaceRadius+.045;
+   const isBulb=(i+row+level)%4===0;
+
+   const material=isBulb
+    ?new THREE.MeshStandardMaterial({
+      color:0xffe9a0,
+      emissive:0xffc94d,
+      emissiveIntensity:1.5,
+      roughness:.25
+     })
+    :new THREE.MeshStandardMaterial({
+      color:ornamentColors[(i+row+level)%4],
+      metalness:.5,
+      roughness:.25
+     });
+
+   const ball=new THREE.Mesh(
+    new THREE.SphereGeometry(isBulb?.055:.09,18,14),
+    material
+   );
+
+   ball.position.set(
+    Math.cos(angle)*radius,
+    y,
+    Math.sin(angle)*radius
+   );
+
+   ball.castShadow=true;
+   tree.add(ball);
+   ornaments.push(ball);
+  }
+ }
+});
+
+// GUIRNALDA EN ESPIRAL
 const garlandPoints=[];
 
-for(let i=0;i<=220;i++){
- const t=i/220;
+for(let i=0;i<=260;i++){
+ const t=i/260;
  const y=.9+t*4.95;
- const radius=Math.max(.14,2*(1-y/6.15))*.91;
+ const radius=Math.max(.14,2*(1-y/6.15))*.94;
  const a=t*Math.PI*8;
 
  garlandPoints.push(
@@ -736,7 +719,7 @@ tree.add(
  new THREE.Mesh(
   new THREE.TubeGeometry(
    new THREE.CatmullRomCurve3(garlandPoints),
-   240,.035,7,false
+   280,.035,7,false
   ),
   gold
  )
@@ -788,7 +771,6 @@ function bowPetal(x,y,z,rotation,scaleX,scaleY,material){
   new THREE.SphereGeometry(1,24,18),
   material
  );
-
  petal.position.set(x,y,z);
  petal.rotation.z=rotation;
  petal.scale.set(scaleX,scaleY,.19);
@@ -799,7 +781,6 @@ function bowPetal(x,y,z,rotation,scaleX,scaleY,material){
 
 bowPetal(-.32,.53,boxD/2,.55,.43,.23,ribbonBlue);
 bowPetal(.32,.53,boxD/2,-.55,.43,.23,ribbonWhite);
-
 bowPetal(-.25,.59,boxD/2+.12,.5,.28,.15,giftWhite);
 bowPetal(.25,.59,boxD/2+.12,-.5,.28,.15,giftBlueDark);
 
@@ -830,6 +811,141 @@ tag.rotation.z=-.15;
 const tagLine=cube(.19,.025,.012,giftBlueDark,.83,.31,boxD-.045,lidPivot);
 tagLine.rotation.z=-.15;
 
+// CHOCOLATADA 3D
+const cupGroup=new THREE.Group();
+cupGroup.position.set(3.15,0,2.3);
+cupGroup.scale.setScalar(.75);
+scene.add(cupGroup);
+
+const ceramic=new THREE.MeshStandardMaterial({
+ color:0xffead2,
+ roughness:.2,
+ metalness:.08
+});
+
+const ceramicGold=new THREE.MeshStandardMaterial({
+ color:0xd5a94f,
+ metalness:.65,
+ roughness:.25
+});
+
+const chocolateMat=new THREE.MeshStandardMaterial({
+ color:0x4a210f,
+ roughness:.22,
+ metalness:.02
+});
+
+// PLATITO
+const saucer=new THREE.Mesh(
+ new THREE.CylinderGeometry(.82,.75,.10,48),
+ ceramic
+);
+saucer.position.y=.12;
+saucer.castShadow=true;
+saucer.receiveShadow=true;
+cupGroup.add(saucer);
+
+const saucerLine=new THREE.Mesh(
+ new THREE.TorusGeometry(.68,.025,8,48),
+ ceramicGold
+);
+saucerLine.rotation.x=Math.PI/2;
+saucerLine.position.y=.18;
+cupGroup.add(saucerLine);
+
+// CUERPO DE LA TAZA
+const cupBody=new THREE.Mesh(
+ new THREE.CylinderGeometry(.53,.40,.85,48,1,true),
+ ceramic
+);
+cupBody.position.y=.60;
+cupBody.castShadow=true;
+cupBody.receiveShadow=true;
+cupGroup.add(cupBody);
+
+// BASE DE LA TAZA
+const cupBase=new THREE.Mesh(
+ new THREE.CylinderGeometry(.40,.40,.07,48),
+ ceramic
+);
+cupBase.position.y=.19;
+cupGroup.add(cupBase);
+
+// INTERIOR DE CHOCOLATE
+const chocolateSurface=new THREE.Mesh(
+ new THREE.CircleGeometry(.505,48),
+ chocolateMat
+);
+chocolateSurface.rotation.x=-Math.PI/2;
+chocolateSurface.position.y=1.005;
+cupGroup.add(chocolateSurface);
+
+// BORDE DORADO
+const cupRim=new THREE.Mesh(
+ new THREE.TorusGeometry(.52,.035,10,48),
+ ceramicGold
+);
+cupRim.rotation.x=Math.PI/2;
+cupRim.position.y=1.02;
+cupGroup.add(cupRim);
+
+// ASA DE LA TAZA
+const handle=new THREE.Mesh(
+ new THREE.TorusGeometry(.30,.075,16,40,Math.PI*2),
+ ceramic
+);
+handle.position.set(.60,.64,0);
+handle.rotation.y=Math.PI/2;
+handle.scale.set(1,1.15,1);
+cupGroup.add(handle);
+
+// PEQUEÑO DETALLE DORADO
+const cupDecoration=new THREE.Mesh(
+ new THREE.TorusGeometry(.43,.018,8,48),
+ ceramicGold
+);
+cupDecoration.rotation.x=Math.PI/2;
+cupDecoration.position.y=.37;
+cupGroup.add(cupDecoration);
+
+// NUBES DE VAPOR
+const steam=[];
+const steamMaterial=new THREE.MeshBasicMaterial({
+ color:0xffe8d0,
+ transparent:true,
+ opacity:.3,
+ depthWrite:false
+});
+
+for(let i=0;i<3;i++){
+ const vapor=new THREE.Mesh(
+  new THREE.TorusGeometry(.11,.018,6,20),
+  steamMaterial.clone()
+ );
+ vapor.position.set(
+  (i-1)*.13,
+  1.18+i*.12,
+  .03
+ );
+ vapor.rotation.x=Math.PI/2;
+ cupGroup.add(vapor);
+ steam.push(vapor);
+}
+
+const cupLight=new THREE.PointLight(0xffc77b,1.3,4);
+cupLight.position.set(0,1.4,1);
+cupGroup.add(cupLight);
+
+// ANIMACIÓN DEL VAPOR
+function animateSteam(t){
+ steam.forEach((s,i)=>{
+  s.position.y=1.18+i*.12+Math.sin(t*1.5+i)*.06;
+  s.position.x=(i-1)*.13+Math.sin(t+i)*.04;
+  s.material.opacity=.15+Math.sin(t*2+i)*.12;
+  s.scale.setScalar(.8+Math.sin(t*1.5+i)*.2);
+ });
+}
+
 // APERTURA DEL REGALO
 let giftOpened=false;
 
@@ -838,7 +954,6 @@ const pointer=new THREE.Vector2();
 
 function openGift(){
  if(giftOpened)return;
-
  giftOpened=true;
 
  const start=performance.now();
@@ -861,7 +976,6 @@ function openGift(){
    requestAnimationFrame(lift);
   }else{
    gift.rotation.y=initialRotation+.10;
-
    document.querySelector('#giftMenu').classList.add('visible');
 
    document.querySelector('#hint').innerHTML=
@@ -891,9 +1005,7 @@ canvas.addEventListener('pointermove',event=>{
 
  const dx=event.clientX-lastX;
 
- if(Math.abs(event.clientX-startX)>5){
-  dragged=true;
- }
+ if(Math.abs(event.clientX-startX)>5)dragged=true;
 
  if(dragged){
   treeRotation+=dx*.009;
@@ -905,7 +1017,6 @@ canvas.addEventListener('pointermove',event=>{
 
 canvas.addEventListener('pointerup',event=>{
  if(!pointerDown)return;
-
  pointerDown=false;
 
  if(!dragged && !giftOpened){
@@ -921,14 +1032,32 @@ canvas.addEventListener('pointerup',event=>{
 
   const hits=raycaster.intersectObject(gift,true);
 
-  if(hits.length>0){
-   openGift();
-  }
+  if(hits.length>0)openGift();
  }
 });
 
 canvas.addEventListener('pointercancel',()=>{
  pointerDown=false;
+});
+
+// RESPUESTAS DE LA CHOCOLATADA
+const chocoYes=document.querySelector('#chocoYes');
+const chocoNo=document.querySelector('#chocoNo');
+const chocoOptions=document.querySelector('#chocoOptions');
+const chocoResponse=document.querySelector('#chocoResponse');
+
+chocoYes.addEventListener('click',()=>{
+ chocoResponse.style.display='block';
+ chocoResponse.innerHTML='¡Una chocolatada calentita para vos! ☕';
+ chocoOptions.style.display='none';
+
+ cupGroup.scale.setScalar(.85);
+});
+
+chocoNo.addEventListener('click',()=>{
+ chocoResponse.style.display='block';
+ chocoResponse.textContent='Está bien, la dejamos calentita por si cambiás de opinión.';
+ chocoOptions.style.display='none';
 });
 
 // PANELES
@@ -1016,7 +1145,7 @@ panel.addEventListener('click',event=>{
  if(event.target===panel)closePanel();
 });
 
-// NIEVE MEJORADA
+// NIEVE
 const snowCount=550;
 const snowPositions=new Float32Array(snowCount*3);
 const snowSpeeds=[];
@@ -1059,15 +1188,12 @@ function animate(){
 
  const t=clock.getElapsedTime();
 
- // Movimiento suave del árbol
  tree.rotation.y=treeRotation+(idleRotation?Math.sin(t*.18)*.025:0);
 
  star3D.rotation.y=Math.sin(t*.8)*.10;
  star3D.rotation.z=Math.sin(t*.6)*.018;
 
- if(!giftOpened){
-  gift.rotation.y=Math.sin(t*.5)*.025;
- }
+ if(!giftOpened)gift.rotation.y=Math.sin(t*.5)*.025;
 
  // FUEGO
  flame.scale.y=.88+Math.sin(t*9)*.13;
@@ -1076,10 +1202,15 @@ function animate(){
 
  // LUCES DEL ÁRBOL
  ornaments.forEach((o,i)=>{
-  if(i%3===0){
-   o.material.emissiveIntensity=1+Math.sin(t*2+i)*.8;
+  if(o.material.emissive){
+   o.material.emissiveIntensity=
+    1+Math.sin(t*2+i)*.45;
   }
  });
+
+ // CHOCOLATADA
+ cupGroup.rotation.y=Math.sin(t*.5)*.07;
+ animateSteam(t);
 
  // NIEVE
  const pos=snowGeometry.attributes.position.array;
