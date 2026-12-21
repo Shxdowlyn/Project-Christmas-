@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -136,7 +135,50 @@ body{
  pointer-events:none;
 }
 
-/* BOTONES ROJOS */
+/* CHOCOLATADA */
+#chocolate{
+ position:absolute;
+ z-index:3;
+ top:16%;
+ right:4%;
+ width:min(220px,55vw);
+ padding:13px 12px;
+ border:1px solid #e6c78d;
+ border-radius:15px;
+ background:linear-gradient(145deg,#fff4df,#e8cba4);
+ color:#59351f;
+ text-align:center;
+ box-shadow:0 5px 20px #0006;
+ pointer-events:none;
+ animation:chocoFloat 3s ease-in-out infinite;
+}
+
+#chocolate .cup{
+ font-size:29px;
+ line-height:1.3;
+}
+
+#chocolate p{
+ font-size:10px;
+ line-height:1.6;
+ font-weight:700;
+ letter-spacing:.3px;
+}
+
+#chocolate small{
+ display:block;
+ margin-top:5px;
+ font-size:8px;
+ letter-spacing:1px;
+ color:#936c48;
+}
+
+@keyframes chocoFloat{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-5px)}
+}
+
+/* BOTONES */
 #giftMenu{
  position:absolute;
  z-index:7;
@@ -242,22 +284,40 @@ body{
  cursor:pointer;
 }
 
+/* GALERÍA */
 .photo-slots{
  display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:8px;
- margin-top:15px;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:10px;
+ width:100%;
+ max-width:300px;
+ margin:18px auto 0;
 }
 
 .photo-slot{
- aspect-ratio:1;
- border:1px dashed #c9a66c;
- border-radius:9px;
- display:grid;
- place-items:center;
- color:#c9a66c;
- font-size:10px;
- padding:5px;
+ aspect-ratio:1/1;
+ width:100%;
+ overflow:hidden;
+ border:1px solid #c9a66c;
+ border-radius:11px;
+ background:#291719;
+ padding:0;
+ display:block;
+ box-shadow:0 3px 12px #0005;
+ transition:transform .25s;
+}
+
+.photo-slot img{
+ display:block;
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ object-position:center;
+ border-radius:10px;
+}
+
+.photo-slot:active{
+ transform:scale(.96);
 }
 
 #musicAudio{
@@ -273,7 +333,6 @@ body{
  #giftMenu{
   bottom:2%;
   gap:9px;
-  width:min(92vw,520px);
  }
 
  #giftMenu .menu-btn{
@@ -282,6 +341,26 @@ body{
   padding:10px 18px;
   font-size:18px;
  }
+
+ #chocolate{
+  top:13%;
+  width:min(190px,48vw);
+  padding:9px;
+ }
+
+ .panel-card{
+  max-height:84vh;
+ }
+}
+
+@media(max-width:420px){
+ #chocolate{
+  right:3%;
+  width:155px;
+ }
+
+ #chocolate .cup{font-size:24px}
+ #chocolate p{font-size:9px}
 }
 </style>
 </head>
@@ -300,6 +379,7 @@ body{
 </section>
 
 <main id="scene">
+
  <canvas id="three"></canvas>
 
  <header class="caption">
@@ -307,8 +387,16 @@ body{
   <p>A LITTLE MAGIC JUST FOR YOU ✦</p>
  </header>
 
+ <div id="chocolate">
+  <div class="cup">🥛🍫</div>
+  <p>¿QUIERES CHOCOLATADA MIENTRAS VES ESTO?</p>
+  <small>MADE WITH LOVE ✦</small>
+ </div>
+
  <div class="hint" id="hint">
   ✦ TOCÁ EL REGALO PARA ABRIRLO ✦
+  <br>
+  ARRASTRÁ PARA GIRAR EL ÁRBOL
  </div>
 
  <nav id="giftMenu" aria-label="Contenido del regalo">
@@ -316,6 +404,7 @@ body{
   <button class="menu-btn" data-panel="letter">✉ CARTA</button>
   <button class="menu-btn" data-panel="photos">♡ FOTOS</button>
  </nav>
+
 </main>
 
 <div id="panel">
@@ -505,6 +594,10 @@ const tree=new THREE.Group();
 tree.position.set(0,0,.25);
 scene.add(tree);
 
+// Giro manual del árbol
+let treeRotation=0;
+let idleRotation=true;
+
 const trunk=new THREE.Mesh(
  new THREE.CylinderGeometry(.22,.32,.9,24),
  wood
@@ -539,7 +632,7 @@ tiers.forEach((t,i)=>{
  tree.add(edge);
 });
 
-// ESTRELLA: TAMAÑO INTERMEDIO
+// ESTRELLA
 const starShape=new THREE.Shape();
 
 for(let i=0;i<10;i++){
@@ -771,38 +864,72 @@ function openGift(){
 
    document.querySelector('#giftMenu').classList.add('visible');
 
-   document.querySelector('#hint').textContent='✦ ELEGÍ TU SORPRESA ✦';
+   document.querySelector('#hint').innerHTML=
+   '✦ ELEGÍ TU SORPRESA ✦<br>SEGUÍ GIRANDO EL ÁRBOL PARA EXPLORARLO';
   }
  }
 
  requestAnimationFrame(lift);
 }
 
-// DETECCIÓN DEL REGALO
-canvas.style.pointerEvents='auto';
-canvas.style.touchAction='none';
+// CONTROLES: GIRAR EL ÁRBOL Y ABRIR EL REGALO
+let pointerDown=false;
+let dragged=false;
+let startX=0;
+let lastX=0;
 
-function detectGift(event){
- if(giftOpened)return;
+canvas.addEventListener('pointerdown',event=>{
+ pointerDown=true;
+ dragged=false;
+ startX=event.clientX;
+ lastX=event.clientX;
+ canvas.setPointerCapture(event.pointerId);
+});
 
- const rect=canvas.getBoundingClientRect();
+canvas.addEventListener('pointermove',event=>{
+ if(!pointerDown)return;
 
- pointer.x=((event.clientX-rect.left)/rect.width)*2-1;
- pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;
+ const dx=event.clientX-lastX;
 
- camera.updateMatrixWorld();
- gift.updateMatrixWorld(true);
-
- raycaster.setFromCamera(pointer,camera);
-
- const hits=raycaster.intersectObject(gift,true);
-
- if(hits.length>0){
-  openGift();
+ if(Math.abs(event.clientX-startX)>5){
+  dragged=true;
  }
-}
 
-canvas.addEventListener('pointerup',detectGift);
+ if(dragged){
+  treeRotation+=dx*.009;
+  idleRotation=false;
+ }
+
+ lastX=event.clientX;
+});
+
+canvas.addEventListener('pointerup',event=>{
+ if(!pointerDown)return;
+
+ pointerDown=false;
+
+ if(!dragged && !giftOpened){
+  const rect=canvas.getBoundingClientRect();
+
+  pointer.x=((event.clientX-rect.left)/rect.width)*2-1;
+  pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;
+
+  camera.updateMatrixWorld();
+  gift.updateMatrixWorld(true);
+
+  raycaster.setFromCamera(pointer,camera);
+
+  const hits=raycaster.intersectObject(gift,true);
+
+  if(hits.length>0){
+   openGift();
+  }
+ }
+});
+
+canvas.addEventListener('pointercancel',()=>{
+ pointerDown=false;
+});
 
 // PANELES
 const panel=document.querySelector('#panel');
@@ -812,54 +939,57 @@ const panelMarkup={
  music:`<h2>♫ MÚSICA</h2>
  <p>Feliz Navidad, Zaiden. Te dedico esta canción porque sí</p>
  <audio id="musicAudio" controls preload="none" src="musica.mp3"></audio>
- <p style="font-size:10px;margin-top:9px"> aunque no sé dedicar canciones, conozco pocas JAJAJA. Pero esta me pareció apropiada. Gracias por todo, pa. <b> 🌟 te quiero </b>.</p>`,
+ <p style="font-size:10px;margin-top:9px">
+ aunque no sé dedicar canciones, conozco pocas JAJAJA. Pero esta me pareció apropiada. Gracias por todo, pa.
+ <b>🌟 te quiero</b>.
+ </p>`,
 
  letter:`<h2>✉ UNA CARTA</h2>
- <p>Feliz Navidad, pa.
-Bueno, no soy muy buena escribiendo cartas, pero quería dejarte algo para esta Navidad.
-Quería agradecerte por estar conmigo, por cuidarme y por tenerme paciencia, incluso cuando seguramente te saco de quicio JAJAJA.
-Me alegra tenerte en mi vida y poder contar con vos. Aunque a veces no lo diga o no sea demasiado demostrativa, te quiero mucho y valoro todo lo que hacés por mí.
-Espero que pases una hermosa Navidad, que disfrutes mucho y que sepas que sos alguien muy importante para mí.
-Y bueno, no sé qué más poner porque tampoco quiero escribir un testamento JAJAJA.
-Te quiero mucho, pa. Gracias por ser mi papá.</p>`,
+ <p>
+ Feliz Navidad, pa.
+ Bueno, no soy muy buena escribiendo cartas, pero quería dejarte algo para esta Navidad.
+ Quería agradecerte por estar conmigo, por cuidarme y por tenerme paciencia, incluso cuando seguramente te saco de quicio JAJAJA.
+ Me alegra tenerte en mi vida y poder contar con vos. Aunque a veces no lo diga o no sea demasiado demostrativa, te quiero mucho y valoro todo lo que hacés por mí.
+ Espero que pases una hermosa Navidad, que disfrutes mucho y que sepas que sos alguien muy importante para mí.
+ Y bueno, no sé qué más poner porque tampoco quiero escribir un testamento JAJAJA.
+ Te quiero mucho, pa. Gracias por ser mi papá.
+ </p>`,
 
- 
+ photos:`
+ <h2>♡ RECUERDOS</h2>
 
-photos: `
-<h2>♡ RECUERDOS</h2>
+ <p>
+ Unas fotitos nuestras.<br>
+ Como no tenemos fotos reales juntos, elegí algunas imágenes que representan cómo me imagino que seríamos nosotros.
+ </p>
 
-<p>
-Unas fotitos nuestras.<br>
-Como no tenemos fotos reales juntos, elegí algunas imágenes que representan cómo me imagino que seríamos nosotros.
-</p>
-
-<div class="photo-slots">
+ <div class="photo-slots">
 
   <div class="photo-slot">
-    <img src="https://raw.githubusercontent.com/Shxdowlyn/Project-Christmas-/main/im%C3%A1genes/Anya%20y%20loid%202.jpg" alt="Anya y Loid">
+   <img src="https://raw.githubusercontent.com/Shxdowlyn/Project-Christmas-/main/im%C3%A1genes/Anya%20y%20loid%202.jpg" alt="Foto 1" loading="lazy">
   </div>
 
   <div class="photo-slot">
-    <img src="https://raw.githubusercontent.com/Shxdowlyn/Project-Christmas-/main/im%C3%A1genes/Anya%20y%20loid1.jpg" alt="Anya y Loid">
+   <img src="https://raw.githubusercontent.com/Shxdowlyn/Project-Christmas-/main/im%C3%A1genes/Anya%20y%20loid1.jpg" alt="Foto 2" loading="lazy">
   </div>
 
   <div class="photo-slot">
-    <img src="https://raw.githubusercontent.com/Shxdowlyn/Project-Christmas-/main/im%C3%A1genes/Dr%C3%A1cula%20y%20mevis.jpg" alt="Drácula y Mavis">
+   <img src="https://raw.githubusercontent.com/Shxdowlyn/Project-Christmas-/main/im%C3%A1genes/Dr%C3%A1cula%20y%20mevis.jpg" alt="Foto 3" loading="lazy">
   </div>
 
   <div class="photo-slot">
-    <img src="https://raw.githubusercontent.com/Shxdowlyn/Project-Christmas-/main/im%C3%A1genes/Papa%20y%20hanni.jpg" alt="Papá y Hanni">
+   <img src="https://raw.githubusercontent.com/Shxdowlyn/Project-Christmas-/main/im%C3%A1genes/Papa%20y%20hanni.jpg" alt="Foto 4" loading="lazy">
   </div>
 
   <div class="photo-slot">
-    <img src="https://raw.githubusercontent.com/Shxdowlyn/Project-Christmas-/main/im%C3%A1genes/familia%20peluche.jpg" alt="Familia de peluche">
+   <img src="https://raw.githubusercontent.com/Shxdowlyn/Project-Christmas-/main/im%C3%A1genes/familia%20peluche.jpg" alt="Foto 5" loading="lazy">
   </div>
 
-</div>
+ </div>
 
-<p style="font-size:10px;margin-top:12px">
-No son fotografías de verdad, pero de alguna manera reflejan el cariño. Así que estas serán nuestras fotitos por ahora. JAJAJA.
-</p>`
+ <p style="font-size:10px;margin-top:12px">
+ No son fotografías de verdad, pero de alguna manera reflejan el cariño. Así que estas serán nuestras fotitos por ahora. JAJAJA.
+ </p>`
 };
 
 document.querySelectorAll('.menu-btn').forEach(button=>{
@@ -870,6 +1000,13 @@ document.querySelectorAll('.menu-btn').forEach(button=>{
 });
 
 function closePanel(){
+ const audio=document.querySelector('#musicAudio');
+
+ if(audio){
+  audio.pause();
+  audio.currentTime=0;
+ }
+
  panel.classList.remove('visible');
 }
 
@@ -879,16 +1016,19 @@ panel.addEventListener('click',event=>{
  if(event.target===panel)closePanel();
 });
 
-// NIEVE
-const snowCount=380;
+// NIEVE MEJORADA
+const snowCount=550;
 const snowPositions=new Float32Array(snowCount*3);
 const snowSpeeds=[];
+const snowDrifts=[];
 
 for(let i=0;i<snowCount;i++){
- snowPositions[i*3]=(Math.random()-.5)*18;
- snowPositions[i*3+1]=Math.random()*11;
- snowPositions[i*3+2]=(Math.random()-.5)*14;
- snowSpeeds.push(.012+Math.random()*.025);
+ snowPositions[i*3]=(Math.random()-.5)*19;
+ snowPositions[i*3+1]=Math.random()*12;
+ snowPositions[i*3+2]=(Math.random()-.5)*15;
+
+ snowSpeeds.push(.012+Math.random()*.032);
+ snowDrifts.push((Math.random()-.5)*.012);
 }
 
 const snowGeometry=new THREE.BufferGeometry();
@@ -902,9 +1042,10 @@ const snowPoints=new THREE.Points(
  snowGeometry,
  new THREE.PointsMaterial({
   color:0xffffff,
-  size:.055,
+  size:.065,
   transparent:true,
-  opacity:.85
+  opacity:.9,
+  sizeAttenuation:true
  })
 );
 
@@ -918,7 +1059,8 @@ function animate(){
 
  const t=clock.getElapsedTime();
 
- tree.rotation.y=Math.sin(t*.18)*.055;
+ // Movimiento suave del árbol
+ tree.rotation.y=treeRotation+(idleRotation?Math.sin(t*.18)*.025:0);
 
  star3D.rotation.y=Math.sin(t*.8)*.10;
  star3D.rotation.z=Math.sin(t*.6)*.018;
@@ -927,25 +1069,29 @@ function animate(){
   gift.rotation.y=Math.sin(t*.5)*.025;
  }
 
+ // FUEGO
  flame.scale.y=.88+Math.sin(t*9)*.13;
  innerFlame.scale.y=.9+Math.sin(t*11+1)*.14;
  fireGlow.intensity=4.5+Math.sin(t*10)*.8;
 
+ // LUCES DEL ÁRBOL
  ornaments.forEach((o,i)=>{
   if(i%3===0){
    o.material.emissiveIntensity=1+Math.sin(t*2+i)*.8;
   }
  });
 
+ // NIEVE
  const pos=snowGeometry.attributes.position.array;
 
  for(let i=0;i<snowCount;i++){
   pos[i*3+1]-=snowSpeeds[i];
-  pos[i*3]+=.004;
+  pos[i*3]+=snowDrifts[i]+Math.sin(t+i)*.0015;
 
-  if(pos[i*3+1]<-.1){
-   pos[i*3+1]=10;
-   pos[i*3]=(Math.random()-.5)*18;
+  if(pos[i*3+1]<-.2){
+   pos[i*3+1]=11;
+   pos[i*3]=(Math.random()-.5)*19;
+   pos[i*3+2]=(Math.random()-.5)*15;
   }
  }
 
