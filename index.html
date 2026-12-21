@@ -12,309 +12,136 @@
 
 *{box-sizing:border-box;margin:0;padding:0}
 
-html,body{
- width:100%;
- height:100%;
- overflow:hidden;
-}
+html,body{width:100%;height:100%;overflow:hidden}
 
-body{
- font-family:Montserrat,sans-serif;
- background:#fff;
-}
+body{font-family:Montserrat,sans-serif;background:#fff}
 
 /* CARGA */
 #loading{
- position:fixed;
- inset:0;
- z-index:10;
- background:#fff;
- display:grid;
- place-items:center;
- transition:opacity .9s;
+ position:fixed;inset:0;z-index:10;background:#fff;
+ display:grid;place-items:center;transition:opacity .9s
 }
-
 .loader{width:min(76vw,390px);text-align:center}
 .load-title{font-size:11px;letter-spacing:5px;color:#777;margin-bottom:64px}
 .track{height:5px;background:#e8e8e8;border-radius:9px;position:relative}
-
-#fill{
- height:100%;
- width:0;
- background:#f2ce22;
- border-radius:9px;
-}
-
+#fill{height:100%;width:0;background:#f2ce22;border-radius:9px}
 #loadStar{
- position:absolute;
- width:58px;
- height:58px;
- object-fit:contain;
- left:0;
- top:50%;
- transform:translate(-8%,-78%);
- filter:drop-shadow(0 4px 5px #8a720055);
+ position:absolute;width:58px;height:58px;object-fit:contain;
+ left:0;top:50%;transform:translate(-8%,-78%);
+ filter:drop-shadow(0 4px 5px #8a720055)
 }
-
 #percent{font-size:11px;letter-spacing:3px;color:#999;margin-top:24px}
 
 /* ESCENA */
 #scene{
- position:fixed;
- inset:0;
- opacity:0;
- transition:opacity 1.2s;
- background:#1b100d;
- overflow:hidden;
+ position:fixed;inset:0;opacity:0;transition:opacity 1.2s;
+ background:#1b100d;overflow:hidden
 }
-
 #three{
- position:absolute;
- inset:0;
- width:100%;
- height:100%;
- display:block;
- touch-action:none;
+ position:absolute;inset:0;width:100%;height:100%;
+ display:block;touch-action:none
 }
-
 .caption{
- position:absolute;
- z-index:2;
- top:4%;
- left:0;
- width:100%;
- text-align:center;
- color:#f6e7d2;
- text-shadow:0 2px 12px #000;
- pointer-events:none;
+ position:absolute;z-index:2;top:4%;left:0;width:100%;
+ text-align:center;color:#f6e7d2;text-shadow:0 2px 12px #000;
+ pointer-events:none
 }
-
 .caption h1{font-size:clamp(17px,4vw,25px);letter-spacing:4px;font-weight:600}
 .caption p{font-size:9px;letter-spacing:3px;margin-top:9px;color:#d9b99a}
-
 .hint{
- position:absolute;
- z-index:2;
- bottom:4%;
- left:0;
- width:100%;
- text-align:center;
- color:#f3dec1;
- font-size:10px;
- letter-spacing:2px;
- text-shadow:0 2px 8px #000;
- pointer-events:none;
+ position:absolute;z-index:2;bottom:4%;left:0;width:100%;
+ text-align:center;color:#f3dec1;font-size:10px;letter-spacing:2px;
+ text-shadow:0 2px 8px #000;pointer-events:none
 }
 
-/* CHOCOLATADA INTERACTIVA */
+/* CHOCOLATADA */
 #chocolate{
- position:absolute;
- z-index:5;
- top:16%;
- right:4%;
- width:min(220px,55vw);
- padding:13px 12px;
- border:1px solid #e6c78d;
- border-radius:15px;
+ position:absolute;z-index:5;top:16%;right:4%;
+ width:min(220px,55vw);padding:13px 12px;
+ border:1px solid #e6c78d;border-radius:15px;
  background:linear-gradient(145deg,#fff4df,#e8cba4);
- color:#59351f;
- text-align:center;
- box-shadow:0 5px 20px #0007;
- animation:chocoFloat 3s ease-in-out infinite;
- pointer-events:auto;
+ color:#59351f;text-align:center;box-shadow:0 5px 20px #0007;
+ animation:chocoFloat 3s ease-in-out infinite;pointer-events:auto
 }
-
-#chocolate p{
- font-size:10px;
- line-height:1.6;
- font-weight:800;
- letter-spacing:.3px;
-}
-
-#chocolate small{
- display:block;
- margin-top:5px;
- font-size:8px;
- letter-spacing:1px;
- color:#936c48;
-}
-
-.choco-options{
- display:flex;
- gap:8px;
- margin-top:12px;
-}
-
+#chocolate p{font-size:10px;line-height:1.6;font-weight:800;letter-spacing:.3px}
+#chocolate small{display:block;margin-top:5px;font-size:8px;letter-spacing:1px;color:#936c48}
+.choco-options{display:flex;gap:8px;margin-top:12px}
 .choco-options button{
- flex:1;
- padding:9px 4px;
- border:1px solid #a77c4e;
- border-radius:9px;
- background:#fffaf0;
- color:#59351f;
- font-family:Montserrat,sans-serif;
- font-size:10px;
- font-weight:800;
- cursor:pointer;
- transition:transform .2s,background .2s;
+ flex:1;padding:9px 4px;border:1px solid #a77c4e;border-radius:9px;
+ background:#fffaf0;color:#59351f;font-family:Montserrat,sans-serif;
+ font-size:10px;font-weight:800;cursor:pointer;transition:transform .2s,background .2s
 }
-
 .choco-options button:active{transform:scale(.94)}
 .choco-options button:hover{background:#f3dfbd}
-
-#chocoResponse{
- display:none;
- margin-top:10px;
- font-size:10px;
- font-weight:700;
- line-height:1.6;
- color:#684328;
-}
-
-@keyframes chocoFloat{
- 0%,100%{transform:translateY(0)}
- 50%{transform:translateY(-5px)}
-}
+#chocoResponse{display:none;margin-top:10px;font-size:10px;font-weight:700;line-height:1.6;color:#684328}
+@keyframes chocoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 
 /* BOTONES */
 #giftMenu{
- position:absolute;
- z-index:7;
- left:50%;
- bottom:3%;
- transform:translate(-50%,22px);
- display:flex;
- flex-direction:column;
- align-items:stretch;
- justify-content:center;
- gap:12px;
- width:min(92vw,520px);
- opacity:0;
- visibility:hidden;
- transition:opacity .7s,transform .7s,visibility .7s;
+ position:absolute;z-index:7;left:50%;bottom:3%;
+ transform:translate(-50%,22px);display:flex;flex-direction:column;
+ align-items:stretch;justify-content:center;gap:12px;
+ width:min(92vw,520px);opacity:0;visibility:hidden;
+ transition:opacity .7s,transform .7s,visibility .7s
 }
-
-#giftMenu.visible{
- opacity:1;
- visibility:visible;
- transform:translate(-50%,0);
-}
-
+#giftMenu.visible{opacity:1;visibility:visible;transform:translate(-50%,0)}
 #giftMenu .menu-btn{
- display:block;
- width:100%;
- height:72px;
- min-height:72px;
- flex-shrink:0;
- border:2px solid #e9c77f;
- border-radius:20px;
+ display:block;width:100%;height:72px;min-height:72px;flex-shrink:0;
+ border:2px solid #e9c77f;border-radius:20px;
  background:linear-gradient(135deg,#b52d42,#731526 60%,#4c101b);
- color:#fff8ed;
- padding:12px 20px;
- font-family:Montserrat,sans-serif;
- font-size:20px;
- font-weight:800;
- letter-spacing:3px;
+ color:#fff8ed;padding:12px 20px;font-family:Montserrat,sans-serif;
+ font-size:20px;font-weight:800;letter-spacing:3px;
  box-shadow:0 7px 24px #0009,inset 0 2px 5px #ffffff35;
- cursor:pointer;
- transition:transform .2s,filter .2s,box-shadow .2s;
+ cursor:pointer;transition:transform .2s,filter .2s,box-shadow .2s
 }
-
-#giftMenu .menu-btn:active{
- transform:scale(.97);
- filter:brightness(1.2);
- box-shadow:0 3px 12px #0008;
-}
+#giftMenu .menu-btn:active{transform:scale(.97);filter:brightness(1.2);box-shadow:0 3px 12px #0008}
 
 /* PANELES */
 #panel{
- position:absolute;
- z-index:8;
- inset:0;
- background:#100b0bd9;
- display:grid;
- place-items:center;
- padding:22px;
- opacity:0;
- visibility:hidden;
- transition:.25s;
+ position:absolute;z-index:8;inset:0;background:#100b0bd9;
+ display:grid;place-items:center;padding:22px;
+ opacity:0;visibility:hidden;transition:.25s
 }
-
 #panel.visible{opacity:1;visibility:visible}
-
 .panel-card{
- position:relative;
- width:min(92vw,420px);
- max-height:78vh;
- overflow:auto;
- padding:28px 22px 24px;
- border:1px solid #d7b76d;
- border-radius:18px;
+ position:relative;width:min(92vw,420px);max-height:78vh;overflow:auto;
+ padding:28px 22px 24px;border:1px solid #d7b76d;border-radius:18px;
  background:linear-gradient(145deg,#3a1b1c,#171012);
- color:#f8ead5;
- text-align:center;
- box-shadow:0 18px 55px #0009;
+ color:#f8ead5;text-align:center;box-shadow:0 18px 55px #0009
 }
-
 .panel-card h2{font-size:18px;letter-spacing:3px;margin-bottom:15px}
 .panel-card p{font-size:12px;line-height:1.8;color:#e6d1b6}
-
 .close-panel{
- position:absolute;
- right:12px;
- top:10px;
- border:0;
- background:transparent;
- color:#f8ead5;
- font-size:23px;
- cursor:pointer;
+ position:absolute;right:12px;top:10px;border:0;background:transparent;
+ color:#f8ead5;font-size:23px;cursor:pointer
 }
 
 /* GALERÍA */
 .photo-slots{
- display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
- gap:10px;
- width:100%;
- max-width:300px;
- margin:18px auto 0;
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:10px;width:100%;max-width:300px;margin:18px auto 0
 }
-
 .photo-slot{
- aspect-ratio:1/1;
- width:100%;
- overflow:hidden;
- border:1px solid #c9a66c;
- border-radius:11px;
- background:#291719;
- padding:0;
- display:block;
- box-shadow:0 3px 12px #0005;
- transition:transform .25s;
+ aspect-ratio:1/1;width:100%;overflow:hidden;
+ border:1px solid #c9a66c;border-radius:11px;
+ background:#291719;padding:0;display:block;
+ box-shadow:0 3px 12px #0005;transition:transform .25s
 }
-
 .photo-slot img{
- display:block;
- width:100%;
- height:100%;
- object-fit:cover;
- object-position:center;
- border-radius:10px;
+ display:block;width:100%;height:100%;object-fit:cover;
+ object-position:center;border-radius:10px
 }
-
 .photo-slot:active{transform:scale(.96)}
 #musicAudio{width:100%;margin-top:15px}
 
 /* PANTALLAS PEQUEÑAS */
 @media(max-height:650px){
- .caption{top:2%}
- .hint{bottom:2%}
+ .caption{top:2%}.hint{bottom:2%}
  #giftMenu{bottom:2%;gap:9px}
  #giftMenu .menu-btn{height:65px;min-height:65px;padding:10px 18px;font-size:18px}
  #chocolate{top:13%;width:min(190px,48vw);padding:9px}
  .panel-card{max-height:84vh}
 }
-
 @media(max-width:420px){
  #chocolate{right:3%;width:155px}
  #chocolate p{font-size:9px}
@@ -337,7 +164,6 @@ body{
 </section>
 
 <main id="scene">
-
  <canvas id="three"></canvas>
 
  <header class="caption">
@@ -348,19 +174,16 @@ body{
  <div id="chocolate">
   <p>¿TE PREPARO UNA CHOCOLATADA?</p>
   <small>UNA PEQUEÑA SORPRESA NAVIDEÑA ✦</small>
-
   <div class="choco-options" id="chocoOptions">
    <button id="chocoYes">SÍ ♡</button>
    <button id="chocoNo">NO, GRACIAS</button>
   </div>
-
   <div id="chocoResponse"></div>
  </div>
 
  <div class="hint" id="hint">
   ✦ TOCÁ EL REGALO PARA ABRIRLO ✦
-  <br>
-  ARRASTRÁ PARA GIRAR EL ÁRBOL
+  <br>ARRASTRÁ PARA GIRAR EL ÁRBOL
  </div>
 
  <nav id="giftMenu" aria-label="Contenido del regalo">
@@ -368,7 +191,6 @@ body{
   <button class="menu-btn" data-panel="letter">✉ CARTA</button>
   <button class="menu-btn" data-panel="photos">♡ FOTOS</button>
  </nav>
-
 </main>
 
 <div id="panel">
@@ -388,13 +210,11 @@ const percent=document.querySelector('#percent');
 const loadStar=document.querySelector('#loadStar');
 
 let progress=0;
-
 const loadingTimer=setInterval(()=>{
  progress=Math.min(100,progress+1);
  fill.style.width=progress+'%';
  percent.textContent=progress+'%';
  loadStar.style.left=`calc(${progress}% - ${progress*.58}px)`;
-
  if(progress===100){
   clearInterval(loadingTimer);
   setTimeout(()=>{
@@ -409,13 +229,7 @@ const loadingTimer=setInterval(()=>{
 
 // RENDERER
 const canvas=document.querySelector('#three');
-
-const renderer=new THREE.WebGLRenderer({
- canvas,
- antialias:true,
- alpha:true
-});
-
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=true;
@@ -435,16 +249,13 @@ camera.lookAt(0,3,0);
 scene.add(new THREE.HemisphereLight(0xc7d9ff,0x58331c,2));
 
 const warm=new THREE.PointLight(0xffa34d,85,16);
-warm.position.set(4,3,2);
-scene.add(warm);
+warm.position.set(4,3,2);scene.add(warm);
 
 const treeLight=new THREE.PointLight(0xffd77b,55,13);
-treeLight.position.set(-3,5,1);
-scene.add(treeLight);
+treeLight.position.set(-3,5,1);scene.add(treeLight);
 
 const moonLight=new THREE.DirectionalLight(0xa8caff,2);
-moonLight.position.set(-5,9,5);
-scene.add(moonLight);
+moonLight.position.set(-5,9,5);scene.add(moonLight);
 
 const mat=(color,roughness=.75,metalness=0)=>
  new THREE.MeshStandardMaterial({color,roughness,metalness});
@@ -456,111 +267,70 @@ const gold=mat(0xe7bd62,.32,.65);
 function cube(w,h,d,material,x,y,z,parent=scene){
  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
  m.position.set(x,y,z);
- m.castShadow=true;
- m.receiveShadow=true;
- parent.add(m);
- return m;
+ m.castShadow=true;m.receiveShadow=true;
+ parent.add(m);return m;
 }
 
 // HABITACIÓN
 cube(22,12,.35,mat(0x382019),0,5.8,-3.4);
-
 const floor=cube(22,.35,17,mat(0x42291c),0,-.2,4);
 floor.receiveShadow=true;
 
-const rug=new THREE.Mesh(
- new THREE.CylinderGeometry(3.4,3.4,.08,64),
- mat(0x762d32)
-);
-rug.position.set(0,.02,1);
-scene.add(rug);
+const rug=new THREE.Mesh(new THREE.CylinderGeometry(3.4,3.4,.08,64),mat(0x762d32));
+rug.position.set(0,.02,1);scene.add(rug);
 
-const rugEdge=new THREE.Mesh(
- new THREE.TorusGeometry(3.35,.045,8,80),
- gold
-);
+const rugEdge=new THREE.Mesh(new THREE.TorusGeometry(3.35,.045,8,80),gold);
 rugEdge.rotation.x=Math.PI/2;
-rugEdge.position.set(0,.08,1);
-scene.add(rugEdge);
+rugEdge.position.set(0,.08,1);scene.add(rugEdge);
 
 // VENTANA
 const winGroup=new THREE.Group();
-winGroup.position.set(-5.5,5,-3.05);
-scene.add(winGroup);
-
+winGroup.position.set(-5.5,5,-3.05);scene.add(winGroup);
 cube(2.5,2.6,.18,darkWood,0,0,0,winGroup);
 cube(2.22,2.32,.08,mat(0x173a55,.25),0,0,.12,winGroup);
 cube(.09,2.3,.1,wood,0,0,.2,winGroup);
 cube(2.25,.09,.1,wood,0,0,.2,winGroup);
 
-const moon=new THREE.Mesh(
- new THREE.SphereGeometry(.23,24,16),
- new THREE.MeshBasicMaterial({color:0xf4f4db})
-);
-moon.position.set(.62,.72,.28);
-winGroup.add(moon);
+const moon=new THREE.Mesh(new THREE.SphereGeometry(.23,24,16),new THREE.MeshBasicMaterial({color:0xf4f4db}));
+moon.position.set(.62,.72,.28);winGroup.add(moon);
 
 for(let i=0;i<22;i++){
- const dot=new THREE.Mesh(
-  new THREE.SphereGeometry(.025,6,6),
-  new THREE.MeshBasicMaterial({color:0xffffff})
- );
+ const dot=new THREE.Mesh(new THREE.SphereGeometry(.025,6,6),new THREE.MeshBasicMaterial({color:0xffffff}));
  dot.position.set((Math.random()-.5)*2,(Math.random()-.5)*2.1,.25);
  winGroup.add(dot);
 }
 
 // CHIMENEA
 const fireGroup=new THREE.Group();
-fireGroup.position.set(5,0,-2.95);
-scene.add(fireGroup);
-
+fireGroup.position.set(5,0,-2.95);scene.add(fireGroup);
 cube(2.8,2.25,.55,wood,0,1.15,0,fireGroup);
 cube(1.65,1.25,.12,mat(0x130b08),0,.75,.31,fireGroup);
 cube(3.15,.22,.8,mat(0x795039),0,2.35,.05,fireGroup);
 cube(3,.16,.65,mat(0x795039),0,-.02,.08,fireGroup);
 
-const flame=new THREE.Mesh(
- new THREE.ConeGeometry(.48,1.1,12),
- new THREE.MeshBasicMaterial({color:0xff8a24})
-);
-flame.position.set(0,.62,.48);
-fireGroup.add(flame);
+const flame=new THREE.Mesh(new THREE.ConeGeometry(.48,1.1,12),new THREE.MeshBasicMaterial({color:0xff8a24}));
+flame.position.set(0,.62,.48);fireGroup.add(flame);
 
-const innerFlame=new THREE.Mesh(
- new THREE.ConeGeometry(.24,.75,12),
- new THREE.MeshBasicMaterial({color:0xffe28a})
-);
-innerFlame.position.set(0,.48,.53);
-fireGroup.add(innerFlame);
+const innerFlame=new THREE.Mesh(new THREE.ConeGeometry(.24,.75,12),new THREE.MeshBasicMaterial({color:0xffe28a}));
+innerFlame.position.set(0,.48,.53);fireGroup.add(innerFlame);
 
 const fireGlow=new THREE.PointLight(0xff7625,5,5);
-fireGlow.position.set(0,1,.8);
-fireGroup.add(fireGlow);
+fireGlow.position.set(0,1,.8);fireGroup.add(fireGlow);
 
 for(let i=0;i<3;i++){
- const sock=cube(
-  .28,.48,.12,
-  mat([0x9e2635,0x26704a,0x9e2635][i]),
-  -.85+i*.85,2.02,.52,fireGroup
- );
+ const sock=cube(.28,.48,.12,mat([0x9e2635,0x26704a,0x9e2635][i]),-.85+i*.85,2.02,.52,fireGroup);
  sock.rotation.z=-.12;
 }
 
 // ÁRBOL
 const tree=new THREE.Group();
-tree.position.set(0,0,.25);
-scene.add(tree);
+tree.position.set(0,0,.25);scene.add(tree);
 
 let treeRotation=0;
 let idleRotation=true;
 
-const trunk=new THREE.Mesh(
- new THREE.CylinderGeometry(.22,.32,.9,24),
- wood
-);
-trunk.position.y=.45;
-trunk.castShadow=true;
-tree.add(trunk);
+const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.22,.32,.9,24),wood);
+trunk.position.y=.45;trunk.castShadow=true;tree.add(trunk);
 
 const tiers=[
  {bottom:2.05,top:.88,height:2.05,y:1.30,color:0x0c472b},
@@ -570,165 +340,78 @@ const tiers=[
 ];
 
 tiers.forEach((t,i)=>{
- const layer=new THREE.Mesh(
-  new THREE.CylinderGeometry(t.top,t.bottom,t.height,64,1,false),
-  mat(t.color,.88)
- );
- layer.position.y=t.y;
- layer.castShadow=true;
- layer.receiveShadow=true;
- tree.add(layer);
-
- const edge=new THREE.Mesh(
-  new THREE.TorusGeometry(t.bottom*.985,.035,8,72),
-  mat(i%2===0?0x267449:0x1c653e,.8)
- );
- edge.rotation.x=Math.PI/2;
- edge.position.y=t.y-t.height*.47;
- tree.add(edge);
+ const layer=new THREE.Mesh(new THREE.CylinderGeometry(t.top,t.bottom,t.height,64,1,false),mat(t.color,.88));
+ layer.position.y=t.y;layer.castShadow=true;layer.receiveShadow=true;tree.add(layer);
+ const edge=new THREE.Mesh(new THREE.TorusGeometry(t.bottom*.985,.035,8,72),mat(i%2===0?0x267449:0x1c653e,.8));
+ edge.rotation.x=Math.PI/2;edge.position.y=t.y-t.height*.47;tree.add(edge);
 });
 
 // ESTRELLA
 const starShape=new THREE.Shape();
-
 for(let i=0;i<10;i++){
  const angle=-Math.PI/2+i*Math.PI/5;
  const radius=i%2===0?.34:.15;
- const x=Math.cos(angle)*radius;
- const y=Math.sin(angle)*radius;
-
- if(i===0)starShape.moveTo(x,y);
- else starShape.lineTo(x,y);
+ const x=Math.cos(angle)*radius,y=Math.sin(angle)*radius;
+ if(i===0)starShape.moveTo(x,y);else starShape.lineTo(x,y);
 }
-
 starShape.closePath();
 
 const starGeo=new THREE.ExtrudeGeometry(starShape,{
- depth:.12,
- bevelEnabled:true,
- bevelSegments:3,
- steps:1,
- bevelSize:.025,
- bevelThickness:.025,
- curveSegments:12
+ depth:.12,bevelEnabled:true,bevelSegments:3,steps:1,
+ bevelSize:.025,bevelThickness:.025,curveSegments:12
 });
-
 starGeo.center();
 
-const star3D=new THREE.Mesh(
- starGeo,
- new THREE.MeshStandardMaterial({
-  color:0xffdf63,
-  emissive:0xffb91f,
-  emissiveIntensity:1.25,
-  metalness:.22,
-  roughness:.28
- })
-);
-
-star3D.position.set(0,5.835,.43);
-tree.add(star3D);
+const star3D=new THREE.Mesh(starGeo,new THREE.MeshStandardMaterial({
+ color:0xffdf63,emissive:0xffb91f,emissiveIntensity:1.25,
+ metalness:.22,roughness:.28
+}));
+star3D.position.set(0,5.835,.43);tree.add(star3D);
 
 const starGlow=new THREE.PointLight(0xffd65a,1.5,2.5);
-starGlow.position.set(0,6.05,.8);
-tree.add(starGlow);
+starGlow.position.set(0,6.05,.8);tree.add(starGlow);
 
-// ADORNOS: DISTRIBUCIÓN ORDENADA EN ESPIRAL
+// ADORNOS
 const ornamentColors=[0xe7b94f,0xc92c43,0xdce8dc,0x3da978];
 const ornaments=[];
 
 tiers.forEach((tier,level)=>{
-
  const rows=3;
  const countPerRow=[9,11,13,15][level];
-
  for(let row=0;row<rows;row++){
-
   const progress=(row+.5)/rows;
-
-  const y=
-   tier.y-tier.height/2+.15+
-   progress*(tier.height-.30);
-
+  const y=tier.y-tier.height/2+.15+progress*(tier.height-.30);
   const coneProgress=(y-(tier.y-tier.height/2))/tier.height;
-
-  const surfaceRadius=
-   tier.bottom+
-   (tier.top-tier.bottom)*coneProgress;
+  const surfaceRadius=tier.bottom+(tier.top-tier.bottom)*coneProgress;
 
   for(let i=0;i<countPerRow;i++){
-
-   const angle=
-    (i/countPerRow)*Math.PI*2+
-    row*.36+
-    level*.48;
-
+   const angle=(i/countPerRow)*Math.PI*2+row*.36+level*.48;
    const radius=surfaceRadius+.045;
    const isBulb=(i+row+level)%4===0;
-
    const material=isBulb
-    ?new THREE.MeshStandardMaterial({
-      color:0xffe9a0,
-      emissive:0xffc94d,
-      emissiveIntensity:1.5,
-      roughness:.25
-     })
-    :new THREE.MeshStandardMaterial({
-      color:ornamentColors[(i+row+level)%4],
-      metalness:.5,
-      roughness:.25
-     });
+    ?new THREE.MeshStandardMaterial({color:0xffe9a0,emissive:0xffc94d,emissiveIntensity:1.5,roughness:.25})
+    :new THREE.MeshStandardMaterial({color:ornamentColors[(i+row+level)%4],metalness:.5,roughness:.25});
 
-   const ball=new THREE.Mesh(
-    new THREE.SphereGeometry(isBulb?.055:.09,18,14),
-    material
-   );
-
-   ball.position.set(
-    Math.cos(angle)*radius,
-    y,
-    Math.sin(angle)*radius
-   );
-
-   ball.castShadow=true;
-   tree.add(ball);
-   ornaments.push(ball);
+   const ball=new THREE.Mesh(new THREE.SphereGeometry(isBulb?.055:.09,18,14),material);
+   ball.position.set(Math.cos(angle)*radius,y,Math.sin(angle)*radius);
+   ball.castShadow=true;tree.add(ball);ornaments.push(ball);
   }
  }
 });
 
-// GUIRNALDA EN ESPIRAL
+// GUIRNALDA
 const garlandPoints=[];
-
 for(let i=0;i<=260;i++){
- const t=i/260;
- const y=.9+t*4.95;
+ const t=i/260,y=.9+t*4.95;
  const radius=Math.max(.14,2*(1-y/6.15))*.94;
  const a=t*Math.PI*8;
-
- garlandPoints.push(
-  new THREE.Vector3(
-   Math.cos(a)*radius,
-   y,
-   Math.sin(a)*radius
-  )
- );
+ garlandPoints.push(new THREE.Vector3(Math.cos(a)*radius,y,Math.sin(a)*radius));
 }
+tree.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(garlandPoints),280,.035,7,false),gold));
 
-tree.add(
- new THREE.Mesh(
-  new THREE.TubeGeometry(
-   new THREE.CatmullRomCurve3(garlandPoints),
-   280,.035,7,false
-  ),
-  gold
- )
-);
-
-// REGALO BLANCO Y CELESTE
+// REGALO
 const gift=new THREE.Group();
-gift.position.set(0,.15,3.1);
-scene.add(gift);
+gift.position.set(0,.15,3.1);scene.add(gift);
 
 const giftWhite=mat(0xf4faff,.32,.04);
 const giftBlue=mat(0x72c9ed,.3,.12);
@@ -736,10 +419,7 @@ const giftBlueDark=mat(0x267ca7,.35,.16);
 const ribbonBlue=mat(0x35a9d8,.25,.2);
 const ribbonWhite=mat(0xffffff,.25,.1);
 
-const boxW=2.35;
-const boxH=1.55;
-const boxD=1.85;
-const wall=.16;
+const boxW=2.35,boxH=1.55,boxD=1.85,wall=.16;
 
 cube(boxW,wall,boxD,giftWhite,0,wall/2,0,gift);
 cube(boxW,boxH,wall,giftWhite,0,boxH/2,-boxD/2+wall/2,gift);
@@ -751,103 +431,75 @@ cube(boxW-.34,.035,boxD-.34,giftBlueDark,0,.19,0,gift);
 cube(.43,boxH,.045,ribbonBlue,0,boxH/2,boxD/2+.025,gift);
 cube(.10,boxH,.05,ribbonWhite,-.27,boxH/2,boxD/2+.035,gift);
 cube(.10,boxH,.05,ribbonWhite,.27,boxH/2,boxD/2+.035,gift);
-
 cube(boxW,.055,.055,giftBlue,0,.32,boxD/2+.025,gift);
 cube(boxW,.055,.055,giftBlue,0,boxH-.32,boxD/2+.025,gift);
 
 const lidPivot=new THREE.Group();
-lidPivot.position.set(0,boxH,-boxD/2);
-gift.add(lidPivot);
+lidPivot.position.set(0,boxH,-boxD/2);gift.add(lidPivot);
 
 cube(boxW+.2,.28,boxD+.2,giftBlue,0,.14,boxD/2,lidPivot);
 cube(boxW+.2,.045,.07,giftWhite,0,.02,boxD/2,lidPivot);
-
 cube(.43,.30,boxD+.22,ribbonBlue,0,.14,boxD/2,lidPivot);
 cube(.10,.30,boxD+.22,ribbonWhite,-.27,.14,boxD/2,lidPivot);
 cube(.10,.30,boxD+.22,ribbonWhite,.27,.14,boxD/2,lidPivot);
 
 function bowPetal(x,y,z,rotation,scaleX,scaleY,material){
- const petal=new THREE.Mesh(
-  new THREE.SphereGeometry(1,24,18),
-  material
- );
- petal.position.set(x,y,z);
- petal.rotation.z=rotation;
- petal.scale.set(scaleX,scaleY,.19);
- petal.castShadow=true;
- lidPivot.add(petal);
+ const petal=new THREE.Mesh(new THREE.SphereGeometry(1,24,18),material);
+ petal.position.set(x,y,z);petal.rotation.z=rotation;
+ petal.scale.set(scaleX,scaleY,.19);petal.castShadow=true;lidPivot.add(petal);
  return petal;
 }
-
 bowPetal(-.32,.53,boxD/2,.55,.43,.23,ribbonBlue);
 bowPetal(.32,.53,boxD/2,-.55,.43,.23,ribbonWhite);
 bowPetal(-.25,.59,boxD/2+.12,.5,.28,.15,giftWhite);
 bowPetal(.25,.59,boxD/2+.12,-.5,.28,.15,giftBlueDark);
 
-const bowKnot=new THREE.Mesh(
- new THREE.SphereGeometry(.19,24,18),
- ribbonBlue
-);
-bowKnot.position.set(0,.55,boxD/2+.19);
-bowKnot.scale.set(1,1,.8);
-bowKnot.castShadow=true;
-lidPivot.add(bowKnot);
+const bowKnot=new THREE.Mesh(new THREE.SphereGeometry(.19,24,18),ribbonBlue);
+bowKnot.position.set(0,.55,boxD/2+.19);bowKnot.scale.set(1,1,.8);
+bowKnot.castShadow=true;lidPivot.add(bowKnot);
 
 const tailLeft=cube(.22,.48,.12,ribbonBlue,-.22,.25,boxD/2+.08,lidPivot);
 tailLeft.rotation.z=.35;
-
 const tailRight=cube(.22,.48,.12,ribbonWhite,.22,.25,boxD/2+.08,lidPivot);
 tailRight.rotation.z=-.35;
-
 const tipLeft=cube(.24,.10,.13,giftWhite,-.29,.02,boxD/2+.08,lidPivot);
 tipLeft.rotation.z=.35;
-
 const tipRight=cube(.24,.10,.13,giftBlueDark,.29,.02,boxD/2+.08,lidPivot);
 tipRight.rotation.z=-.35;
-
 const tag=cube(.36,.23,.045,giftWhite,.83,.31,boxD-.08,lidPivot);
 tag.rotation.z=-.15;
-
 const tagLine=cube(.19,.025,.012,giftBlueDark,.83,.31,boxD-.045,lidPivot);
 tagLine.rotation.z=-.15;
 
 // CHOCOLATADA 3D
+// Ubicada al lado del regalo y debajo del árbol.
+// La cámara la ve desde el frente.
 const cupGroup=new THREE.Group();
-cupGroup.position.set(3.15,0,2.3);
-cupGroup.scale.setScalar(.75);
+cupGroup.position.set(1.85,.02,4.15);
+cupGroup.rotation.y=-.12;
+cupGroup.scale.setScalar(.85);
 scene.add(cupGroup);
 
 const ceramic=new THREE.MeshStandardMaterial({
- color:0xffead2,
- roughness:.2,
- metalness:.08
+ color:0xffead2,roughness:.2,metalness:.08
 });
-
 const ceramicGold=new THREE.MeshStandardMaterial({
- color:0xd5a94f,
- metalness:.65,
- roughness:.25
+ color:0xd5a94f,metalness:.65,roughness:.25
 });
-
 const chocolateMat=new THREE.MeshStandardMaterial({
- color:0x4a210f,
- roughness:.22,
- metalness:.02
+ color:0x4a210f,roughness:.22,metalness:.02
 });
 
 // PLATITO
 const saucer=new THREE.Mesh(
- new THREE.CylinderGeometry(.82,.75,.10,48),
- ceramic
+ new THREE.CylinderGeometry(.82,.75,.10,48),ceramic
 );
 saucer.position.y=.12;
-saucer.castShadow=true;
-saucer.receiveShadow=true;
+saucer.castShadow=true;saucer.receiveShadow=true;
 cupGroup.add(saucer);
 
 const saucerLine=new THREE.Mesh(
- new THREE.TorusGeometry(.68,.025,8,48),
- ceramicGold
+ new THREE.TorusGeometry(.68,.025,8,48),ceramicGold
 );
 saucerLine.rotation.x=Math.PI/2;
 saucerLine.position.y=.18;
@@ -855,88 +507,102 @@ cupGroup.add(saucerLine);
 
 // CUERPO DE LA TAZA
 const cupBody=new THREE.Mesh(
- new THREE.CylinderGeometry(.53,.40,.85,48,1,true),
- ceramic
+ new THREE.CylinderGeometry(.53,.40,.85,48,1,true),ceramic
 );
 cupBody.position.y=.60;
-cupBody.castShadow=true;
-cupBody.receiveShadow=true;
+cupBody.castShadow=true;cupBody.receiveShadow=true;
 cupGroup.add(cupBody);
 
-// BASE DE LA TAZA
+// BASE
 const cupBase=new THREE.Mesh(
- new THREE.CylinderGeometry(.40,.40,.07,48),
- ceramic
+ new THREE.CylinderGeometry(.40,.40,.07,48),ceramic
 );
-cupBase.position.y=.19;
-cupGroup.add(cupBase);
+cupBase.position.y=.19;cupGroup.add(cupBase);
 
-// INTERIOR DE CHOCOLATE
+// INTERIOR OSCURO DE LA TAZA
+const innerCup=new THREE.Mesh(
+ new THREE.CylinderGeometry(.48,.37,.68,48,1,true),
+ new THREE.MeshStandardMaterial({color:0xcdb59c,side:THREE.DoubleSide})
+);
+innerCup.position.y=.58;cupGroup.add(innerCup);
+
+// CHOCOLATE VISIBLE
 const chocolateSurface=new THREE.Mesh(
- new THREE.CircleGeometry(.505,48),
- chocolateMat
+ new THREE.CircleGeometry(.49,48),chocolateMat
 );
 chocolateSurface.rotation.x=-Math.PI/2;
-chocolateSurface.position.y=1.005;
+chocolateSurface.position.y=1.015;
 cupGroup.add(chocolateSurface);
+
+// ESPUMA Y MINI MALVAVISCOS
+const foamMat=new THREE.MeshStandardMaterial({color:0xffe4c1,roughness:.4});
+for(let i=0;i<5;i++){
+ const marshmallow=new THREE.Mesh(
+  new THREE.SphereGeometry(.075,16,12),foamMat
+ );
+ const a=i*Math.PI*2/5;
+ marshmallow.position.set(Math.cos(a)*.23,1.035,Math.sin(a)*.23);
+ marshmallow.scale.set(1,.55,1);
+ cupGroup.add(marshmallow);
+}
 
 // BORDE DORADO
 const cupRim=new THREE.Mesh(
- new THREE.TorusGeometry(.52,.035,10,48),
- ceramicGold
+ new THREE.TorusGeometry(.52,.035,10,48),ceramicGold
 );
 cupRim.rotation.x=Math.PI/2;
-cupRim.position.y=1.02;
-cupGroup.add(cupRim);
+cupRim.position.y=1.02;cupGroup.add(cupRim);
 
-// ASA DE LA TAZA
+// ASA
 const handle=new THREE.Mesh(
- new THREE.TorusGeometry(.30,.075,16,40,Math.PI*2),
- ceramic
+ new THREE.TorusGeometry(.30,.075,16,40),ceramic
 );
 handle.position.set(.60,.64,0);
 handle.rotation.y=Math.PI/2;
 handle.scale.set(1,1.15,1);
 cupGroup.add(handle);
 
-// PEQUEÑO DETALLE DORADO
+// DETALLE DORADO
 const cupDecoration=new THREE.Mesh(
- new THREE.TorusGeometry(.43,.018,8,48),
- ceramicGold
+ new THREE.TorusGeometry(.43,.018,8,48),ceramicGold
 );
 cupDecoration.rotation.x=Math.PI/2;
-cupDecoration.position.y=.37;
-cupGroup.add(cupDecoration);
+cupDecoration.position.y=.37;cupGroup.add(cupDecoration);
 
-// NUBES DE VAPOR
+// PEQUEÑA ESTRELLA EN LA TAZA
+const cupStarShape=new THREE.Shape();
+for(let i=0;i<10;i++){
+ const a=-Math.PI/2+i*Math.PI/5;
+ const r=i%2===0?.12:.055;
+ const x=Math.cos(a)*r,y=Math.sin(a)*r;
+ if(i===0)cupStarShape.moveTo(x,y);else cupStarShape.lineTo(x,y);
+}
+cupStarShape.closePath();
+
+const cupStar=new THREE.Mesh(
+ new THREE.ShapeGeometry(cupStarShape),
+ ceramicGold
+);
+cupStar.position.set(0,.63,.535);
+cupGroup.add(cupStar);
+
+// VAPOR
 const steam=[];
-const steamMaterial=new THREE.MeshBasicMaterial({
- color:0xffe8d0,
- transparent:true,
- opacity:.3,
- depthWrite:false
-});
-
 for(let i=0;i<3;i++){
  const vapor=new THREE.Mesh(
   new THREE.TorusGeometry(.11,.018,6,20),
-  steamMaterial.clone()
+  new THREE.MeshBasicMaterial({
+   color:0xffe8d0,transparent:true,opacity:.3,depthWrite:false
+  })
  );
- vapor.position.set(
-  (i-1)*.13,
-  1.18+i*.12,
-  .03
- );
+ vapor.position.set((i-1)*.13,1.18+i*.12,.03);
  vapor.rotation.x=Math.PI/2;
- cupGroup.add(vapor);
- steam.push(vapor);
+ cupGroup.add(vapor);steam.push(vapor);
 }
 
 const cupLight=new THREE.PointLight(0xffc77b,1.3,4);
-cupLight.position.set(0,1.4,1);
-cupGroup.add(cupLight);
+cupLight.position.set(0,1.4,1);cupGroup.add(cupLight);
 
-// ANIMACIÓN DEL VAPOR
 function animateSteam(t){
  steam.forEach((s,i)=>{
   s.position.y=1.18+i*.12+Math.sin(t*1.5+i)*.06;
@@ -948,14 +614,12 @@ function animateSteam(t){
 
 // APERTURA DEL REGALO
 let giftOpened=false;
-
 const raycaster=new THREE.Raycaster();
 const pointer=new THREE.Vector2();
 
 function openGift(){
  if(giftOpened)return;
  giftOpened=true;
-
  const start=performance.now();
  const duration=1550;
  const initialRotation=gift.rotation.y;
@@ -963,84 +627,55 @@ function openGift(){
  function lift(now){
   const p=Math.min(1,(now-start)/duration);
   const eased=1-Math.pow(1-p,3);
-
   lidPivot.rotation.x=-1.25*eased;
   lidPivot.position.y=boxH+1.05*eased;
+  gift.rotation.y=initialRotation+Math.sin(eased*Math.PI)*.34+.10*eased;
 
-  gift.rotation.y=
-   initialRotation+
-   Math.sin(eased*Math.PI)*.34+
-   .10*eased;
-
-  if(p<1){
-   requestAnimationFrame(lift);
-  }else{
+  if(p<1)requestAnimationFrame(lift);
+  else{
    gift.rotation.y=initialRotation+.10;
    document.querySelector('#giftMenu').classList.add('visible');
-
-   document.querySelector('#hint').innerHTML=
-   '✦ ELEGÍ TU SORPRESA ✦<br>SEGUÍ GIRANDO EL ÁRBOL PARA EXPLORARLO';
+   document.querySelector('#hint').innerHTML='✦ ELEGÍ TU SORPRESA ✦<br>SEGUÍ GIRANDO EL ÁRBOL PARA EXPLORARLO';
   }
  }
-
  requestAnimationFrame(lift);
 }
 
-// CONTROLES: GIRAR EL ÁRBOL Y ABRIR EL REGALO
-let pointerDown=false;
-let dragged=false;
-let startX=0;
-let lastX=0;
+// CONTROLES
+let pointerDown=false,dragged=false,startX=0,lastX=0;
 
 canvas.addEventListener('pointerdown',event=>{
- pointerDown=true;
- dragged=false;
- startX=event.clientX;
- lastX=event.clientX;
+ pointerDown=true;dragged=false;
+ startX=event.clientX;lastX=event.clientX;
  canvas.setPointerCapture(event.pointerId);
 });
 
 canvas.addEventListener('pointermove',event=>{
  if(!pointerDown)return;
-
  const dx=event.clientX-lastX;
-
  if(Math.abs(event.clientX-startX)>5)dragged=true;
-
- if(dragged){
-  treeRotation+=dx*.009;
-  idleRotation=false;
- }
-
+ if(dragged){treeRotation+=dx*.009;idleRotation=false;}
  lastX=event.clientX;
 });
 
 canvas.addEventListener('pointerup',event=>{
  if(!pointerDown)return;
  pointerDown=false;
-
- if(!dragged && !giftOpened){
+ if(!dragged&&!giftOpened){
   const rect=canvas.getBoundingClientRect();
-
   pointer.x=((event.clientX-rect.left)/rect.width)*2-1;
   pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;
-
   camera.updateMatrixWorld();
   gift.updateMatrixWorld(true);
-
   raycaster.setFromCamera(pointer,camera);
-
   const hits=raycaster.intersectObject(gift,true);
-
   if(hits.length>0)openGift();
  }
 });
 
-canvas.addEventListener('pointercancel',()=>{
- pointerDown=false;
-});
+canvas.addEventListener('pointercancel',()=>{pointerDown=false;});
 
-// RESPUESTAS DE LA CHOCOLATADA
+// RESPUESTAS CHOCOLATADA
 const chocoYes=document.querySelector('#chocoYes');
 const chocoNo=document.querySelector('#chocoNo');
 const chocoOptions=document.querySelector('#chocoOptions');
@@ -1048,10 +683,9 @@ const chocoResponse=document.querySelector('#chocoResponse');
 
 chocoYes.addEventListener('click',()=>{
  chocoResponse.style.display='block';
- chocoResponse.innerHTML='¡Una chocolatada calentita para vos! ☕';
+ chocoResponse.textContent='¡Una chocolatada calentita para vos! ♡';
  chocoOptions.style.display='none';
-
- cupGroup.scale.setScalar(.85);
+ cupGroup.scale.setScalar(.95);
 });
 
 chocoNo.addEventListener('click',()=>{
@@ -1075,7 +709,7 @@ const panelMarkup={
 
  letter:`<h2>✉ UNA CARTA</h2>
  <p>
- Feliz Navidad, pa.
+ Feliz Navidad, pa.<br>
  Bueno, no soy muy buena escribiendo cartas, pero quería dejarte algo para esta Navidad.
  Quería agradecerte por estar conmigo, por cuidarme y por tenerme paciencia, incluso cuando seguramente te saco de quicio JAJAJA.
  Me alegra tenerte en mi vida y poder contar con vos. Aunque a veces no lo diga o no sea demasiado demostrativa, te quiero mucho y valoro todo lo que hacés por mí.
@@ -1084,38 +718,28 @@ const panelMarkup={
  Te quiero mucho, pa. Gracias por ser mi papá.
  </p>`,
 
- photos:`
- <h2>♡ RECUERDOS</h2>
-
+ photos:`<h2>♡ RECUERDOS</h2>
  <p>
  Unas fotitos nuestras.<br>
  Como no tenemos fotos reales juntos, elegí algunas imágenes que representan cómo me imagino que seríamos nosotros.
  </p>
-
  <div class="photo-slots">
-
   <div class="photo-slot">
    <img src="https://raw.githubusercontent.com/Shxdowlyn/Project-Christmas-/main/im%C3%A1genes/Anya%20y%20loid%202.jpg" alt="Foto 1" loading="lazy">
   </div>
-
   <div class="photo-slot">
    <img src="https://raw.githubusercontent.com/Shxdowlyn/Project-Christmas-/main/im%C3%A1genes/Anya%20y%20loid1.jpg" alt="Foto 2" loading="lazy">
   </div>
-
   <div class="photo-slot">
    <img src="https://raw.githubusercontent.com/Shxdowlyn/Project-Christmas-/main/im%C3%A1genes/Dr%C3%A1cula%20y%20mevis.jpg" alt="Foto 3" loading="lazy">
   </div>
-
   <div class="photo-slot">
    <img src="https://raw.githubusercontent.com/Shxdowlyn/Project-Christmas-/main/im%C3%A1genes/Papa%20y%20hanni.jpg" alt="Foto 4" loading="lazy">
   </div>
-
   <div class="photo-slot">
    <img src="https://raw.githubusercontent.com/Shxdowlyn/Project-Christmas-/main/im%C3%A1genes/familia%20peluche.jpg" alt="Foto 5" loading="lazy">
   </div>
-
  </div>
-
  <p style="font-size:10px;margin-top:12px">
  No son fotografías de verdad, pero de alguna manera reflejan el cariño. Así que estas serán nuestras fotitos por ahora. JAJAJA.
  </p>`
@@ -1130,17 +754,11 @@ document.querySelectorAll('.menu-btn').forEach(button=>{
 
 function closePanel(){
  const audio=document.querySelector('#musicAudio');
-
- if(audio){
-  audio.pause();
-  audio.currentTime=0;
- }
-
+ if(audio){audio.pause();audio.currentTime=0;}
  panel.classList.remove('visible');
 }
 
 document.querySelector('#closePanel').addEventListener('click',closePanel);
-
 panel.addEventListener('click',event=>{
  if(event.target===panel)closePanel();
 });
@@ -1155,29 +773,19 @@ for(let i=0;i<snowCount;i++){
  snowPositions[i*3]=(Math.random()-.5)*19;
  snowPositions[i*3+1]=Math.random()*12;
  snowPositions[i*3+2]=(Math.random()-.5)*15;
-
  snowSpeeds.push(.012+Math.random()*.032);
  snowDrifts.push((Math.random()-.5)*.012);
 }
 
 const snowGeometry=new THREE.BufferGeometry();
-
-snowGeometry.setAttribute(
- 'position',
- new THREE.BufferAttribute(snowPositions,3)
-);
+snowGeometry.setAttribute('position',new THREE.BufferAttribute(snowPositions,3));
 
 const snowPoints=new THREE.Points(
  snowGeometry,
  new THREE.PointsMaterial({
-  color:0xffffff,
-  size:.065,
-  transparent:true,
-  opacity:.9,
-  sizeAttenuation:true
+  color:0xffffff,size:.065,transparent:true,opacity:.9,sizeAttenuation:true
  })
 );
-
 scene.add(snowPoints);
 
 // ANIMACIÓN
@@ -1185,68 +793,53 @@ const clock=new THREE.Clock();
 
 function animate(){
  requestAnimationFrame(animate);
-
  const t=clock.getElapsedTime();
 
  tree.rotation.y=treeRotation+(idleRotation?Math.sin(t*.18)*.025:0);
-
  star3D.rotation.y=Math.sin(t*.8)*.10;
  star3D.rotation.z=Math.sin(t*.6)*.018;
 
  if(!giftOpened)gift.rotation.y=Math.sin(t*.5)*.025;
 
- // FUEGO
  flame.scale.y=.88+Math.sin(t*9)*.13;
  innerFlame.scale.y=.9+Math.sin(t*11+1)*.14;
  fireGlow.intensity=4.5+Math.sin(t*10)*.8;
 
- // LUCES DEL ÁRBOL
  ornaments.forEach((o,i)=>{
-  if(o.material.emissive){
-   o.material.emissiveIntensity=
-    1+Math.sin(t*2+i)*.45;
-  }
+  if(o.material.emissive)o.material.emissiveIntensity=1+Math.sin(t*2+i)*.45;
  });
 
  // CHOCOLATADA
- cupGroup.rotation.y=Math.sin(t*.5)*.07;
+ cupGroup.rotation.y=-.12+Math.sin(t*.5)*.07;
+ cupGroup.position.y=.02+Math.sin(t*.8)*.025;
  animateSteam(t);
 
  // NIEVE
  const pos=snowGeometry.attributes.position.array;
-
  for(let i=0;i<snowCount;i++){
   pos[i*3+1]-=snowSpeeds[i];
   pos[i*3]+=snowDrifts[i]+Math.sin(t+i)*.0015;
-
   if(pos[i*3+1]<-.2){
    pos[i*3+1]=11;
    pos[i*3]=(Math.random()-.5)*19;
    pos[i*3+2]=(Math.random()-.5)*15;
   }
  }
-
  snowGeometry.attributes.position.needsUpdate=true;
-
  renderer.render(scene,camera);
 }
-
 animate();
 
 // ADAPTACIÓN A PANTALLAS
 function resize(){
  camera.aspect=innerWidth/innerHeight;
-
  camera.position.z=innerWidth<600?16.5:13.8;
  camera.position.y=innerWidth<600?5.8:5.2;
-
  camera.lookAt(0,3,0);
  camera.updateProjectionMatrix();
-
  renderer.setSize(innerWidth,innerHeight);
  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 }
-
 addEventListener('resize',resize);
 </script>
 </body>
