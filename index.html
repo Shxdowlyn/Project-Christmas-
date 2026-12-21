@@ -136,7 +136,7 @@ body{
  pointer-events:none;
 }
 
-/* BOTONES GRANDES */
+/* BOTONES ROJOS */
 #giftMenu{
  position:absolute;
  z-index:7;
@@ -166,23 +166,24 @@ body{
  height:72px;
  min-height:72px;
  flex-shrink:0;
- border:2px solid #c6edff;
+ border:2px solid #e9c77f;
  border-radius:20px;
- background:linear-gradient(135deg,#8bd9f4,#267da8);
- color:#fff;
+ background:linear-gradient(135deg,#b52d42,#731526 60%,#4c101b);
+ color:#fff8ed;
  padding:12px 20px;
  font-family:Montserrat,sans-serif;
  font-size:20px;
  font-weight:800;
  letter-spacing:3px;
- box-shadow:0 7px 24px #0009,inset 0 2px 5px #ffffff55;
+ box-shadow:0 7px 24px #0009,inset 0 2px 5px #ffffff35;
  cursor:pointer;
- transition:transform .2s,filter .2s;
+ transition:transform .2s,filter .2s,box-shadow .2s;
 }
 
 #giftMenu .menu-btn:active{
  transform:scale(.97);
- filter:brightness(1.15);
+ filter:brightness(1.2);
+ box-shadow:0 3px 12px #0008;
 }
 
 /* PANELES */
@@ -264,7 +265,7 @@ body{
  margin-top:15px;
 }
 
-/* AJUSTES PARA PANTALLAS PEQUEÑAS */
+/* PANTALLAS PEQUEÑAS */
 @media(max-height:650px){
  .caption{top:2%}
  .hint{bottom:2%}
@@ -538,7 +539,7 @@ tiers.forEach((t,i)=>{
  tree.add(edge);
 });
 
-// ESTRELLA MÁS PEQUEÑA
+// ESTRELLA: TAMAÑO INTERMEDIO
 const starShape=new THREE.Shape();
 
 for(let i=0;i<10;i++){
@@ -558,8 +559,8 @@ const starGeo=new THREE.ExtrudeGeometry(starShape,{
  bevelEnabled:true,
  bevelSegments:3,
  steps:1,
- bevelSize:.012,
- bevelThickness:.012,
+ bevelSize:.025,
+ bevelThickness:.025,
  curveSegments:12
 });
 
@@ -570,7 +571,7 @@ const star3D=new THREE.Mesh(
  new THREE.MeshStandardMaterial({
   color:0xffdf63,
   emissive:0xffb91f,
-  emissiveIntensity:1.1,
+  emissiveIntensity:1.25,
   metalness:.22,
   roughness:.28
  })
@@ -648,7 +649,7 @@ tree.add(
  )
 );
 
-// REGALO NUEVO: BLANCO Y CELESTE
+// REGALO BLANCO Y CELESTE
 const gift=new THREE.Group();
 gift.position.set(0,.15,3.1);
 scene.add(gift);
@@ -659,49 +660,36 @@ const giftBlueDark=mat(0x267ca7,.35,.16);
 const ribbonBlue=mat(0x35a9d8,.25,.2);
 const ribbonWhite=mat(0xffffff,.25,.1);
 
-// MEDIDAS
 const boxW=2.35;
 const boxH=1.55;
 const boxD=1.85;
 const wall=.16;
 
-// CUERPO BLANCO
 cube(boxW,wall,boxD,giftWhite,0,wall/2,0,gift);
-
 cube(boxW,boxH,wall,giftWhite,0,boxH/2,-boxD/2+wall/2,gift);
 cube(boxW,boxH,wall,giftWhite,0,boxH/2,boxD/2-wall/2,gift);
-
 cube(wall,boxH,boxD-2*wall,giftWhite,-boxW/2+wall/2,boxH/2,0,gift);
 cube(wall,boxH,boxD-2*wall,giftWhite,boxW/2-wall/2,boxH/2,0,gift);
-
 cube(boxW-.34,.035,boxD-.34,giftBlueDark,0,.19,0,gift);
 
-// CINTA ANCHA DEL FRENTE
 cube(.43,boxH,.045,ribbonBlue,0,boxH/2,boxD/2+.025,gift);
-
 cube(.10,boxH,.05,ribbonWhite,-.27,boxH/2,boxD/2+.035,gift);
 cube(.10,boxH,.05,ribbonWhite,.27,boxH/2,boxD/2+.035,gift);
 
-// DETALLES BLANCOS DEL FRENTE
 cube(boxW,.055,.055,giftBlue,0,.32,boxD/2+.025,gift);
 cube(boxW,.055,.055,giftBlue,0,boxH-.32,boxD/2+.025,gift);
 
-// TAPA CELESTE
 const lidPivot=new THREE.Group();
 lidPivot.position.set(0,boxH,-boxD/2);
 gift.add(lidPivot);
 
 cube(boxW+.2,.28,boxD+.2,giftBlue,0,.14,boxD/2,lidPivot);
-
-// BORDE DE LA TAPA
 cube(boxW+.2,.045,.07,giftWhite,0,.02,boxD/2,lidPivot);
 
-// CINTAS DE LA TAPA
 cube(.43,.30,boxD+.22,ribbonBlue,0,.14,boxD/2,lidPivot);
 cube(.10,.30,boxD+.22,ribbonWhite,-.27,.14,boxD/2,lidPivot);
 cube(.10,.30,boxD+.22,ribbonWhite,.27,.14,boxD/2,lidPivot);
 
-// MOÑO NUEVO CON LAZOS REDONDEADOS
 function bowPetal(x,y,z,rotation,scaleX,scaleY,material){
  const petal=new THREE.Mesh(
   new THREE.SphereGeometry(1,24,18),
@@ -719,11 +707,9 @@ function bowPetal(x,y,z,rotation,scaleX,scaleY,material){
 bowPetal(-.32,.53,boxD/2,.55,.43,.23,ribbonBlue);
 bowPetal(.32,.53,boxD/2,-.55,.43,.23,ribbonWhite);
 
-// SEGUNDA CAPA DEL MOÑO
 bowPetal(-.25,.59,boxD/2+.12,.5,.28,.15,giftWhite);
 bowPetal(.25,.59,boxD/2+.12,-.5,.28,.15,giftBlueDark);
 
-// NUDO CENTRAL
 const bowKnot=new THREE.Mesh(
  new THREE.SphereGeometry(.19,24,18),
  ribbonBlue
@@ -733,56 +719,22 @@ bowKnot.scale.set(1,1,.8);
 bowKnot.castShadow=true;
 lidPivot.add(bowKnot);
 
-// COLITAS DEL MOÑO
-const tailLeft=cube(
- .22,.48,.12,
- ribbonBlue,
- -.22,.25,boxD/2+.08,
- lidPivot
-);
+const tailLeft=cube(.22,.48,.12,ribbonBlue,-.22,.25,boxD/2+.08,lidPivot);
 tailLeft.rotation.z=.35;
 
-const tailRight=cube(
- .22,.48,.12,
- ribbonWhite,
- .22,.25,boxD/2+.08,
- lidPivot
-);
+const tailRight=cube(.22,.48,.12,ribbonWhite,.22,.25,boxD/2+.08,lidPivot);
 tailRight.rotation.z=-.35;
 
-// PUNTAS DECORATIVAS
-const tipLeft=cube(
- .24,.10,.13,
- giftWhite,
- -.29,.02,boxD/2+.08,
- lidPivot
-);
+const tipLeft=cube(.24,.10,.13,giftWhite,-.29,.02,boxD/2+.08,lidPivot);
 tipLeft.rotation.z=.35;
 
-const tipRight=cube(
- .24,.10,.13,
- giftBlueDark,
- .29,.02,boxD/2+.08,
- lidPivot
-);
+const tipRight=cube(.24,.10,.13,giftBlueDark,.29,.02,boxD/2+.08,lidPivot);
 tipRight.rotation.z=-.35;
 
-// ETIQUETA
-const tag=cube(
- .36,.23,.045,
- giftWhite,
- .83,.31,boxD-.08,
- lidPivot
-);
+const tag=cube(.36,.23,.045,giftWhite,.83,.31,boxD-.08,lidPivot);
 tag.rotation.z=-.15;
 
-// DETALLE DE LA ETIQUETA
-const tagLine=cube(
- .19,.025,.012,
- giftBlueDark,
- .83,.31,boxD-.045,
- lidPivot
-);
+const tagLine=cube(.19,.025,.012,giftBlueDark,.83,.31,boxD-.045,lidPivot);
 tagLine.rotation.z=-.15;
 
 // APERTURA DEL REGALO
@@ -817,11 +769,9 @@ function openGift(){
   }else{
    gift.rotation.y=initialRotation+.10;
 
-   document.querySelector('#giftMenu')
-    .classList.add('visible');
+   document.querySelector('#giftMenu').classList.add('visible');
 
-   document.querySelector('#hint').textContent=
-    '✦ ELEGÍ TU SORPRESA ✦';
+   document.querySelector('#hint').textContent='✦ ELEGÍ TU SORPRESA ✦';
   }
  }
 
