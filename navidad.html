@@ -15,7 +15,7 @@ body{
     margin:0;
     min-height:100vh;
     overflow:hidden;
-    background-color:#f1f0ed;
+    background:#f1f0ed;
     background-image:radial-gradient(#b9a77b 1px,transparent 1.5px);
     background-size:38px 38px;
     color:#252323;
@@ -73,7 +73,7 @@ h1 span{color:#850e17}
 
 .instruction{
     font-size:9px;
-    letter-spacing:2px;
+    letter-spacing:1.5px;
     line-height:1.8;
     color:#777;
     margin:0 12px;
@@ -131,12 +131,14 @@ import {RoundedBoxGeometry} from
 const container=document.getElementById('scene');
 const instruction=document.getElementById('instruction');
 
+/* ESCENA */
+
 const scene=new THREE.Scene();
 scene.background=new THREE.Color('#f1f0ed');
 
-const camera=new THREE.PerspectiveCamera(35,1,.1,100);
-camera.position.set(6,5.1,8);
-camera.lookAt(0,1.65,0);
+const camera=new THREE.PerspectiveCamera(38,1,.1,100);
+camera.position.set(4.5,4.3,9);
+camera.lookAt(0,1.8,0);
 
 const renderer=new THREE.WebGLRenderer({
     antialias:true,
@@ -148,318 +150,523 @@ renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.15;
+renderer.toneMappingExposure=1.2;
+
 container.appendChild(renderer.domElement);
 
 /* ILUMINACIÓN */
 
-scene.add(new THREE.HemisphereLight(0xffffff,0x8c5360,2));
+scene.add(new THREE.HemisphereLight(0xffffff,0x634047,2));
 
-const light=new THREE.DirectionalLight(0xffffff,3);
-light.position.set(-4,8,6);
-light.castShadow=true;
-light.shadow.mapSize.set(1024,1024);
-scene.add(light);
+const mainLight=new THREE.DirectionalLight(0xffffff,3.2);
+mainLight.position.set(-4,8,6);
+mainLight.castShadow=true;
+mainLight.shadow.mapSize.set(2048,2048);
+scene.add(mainLight);
 
-const warmLight=new THREE.PointLight(0xffc477,35,12);
-warmLight.position.set(2,4,2);
+const warmLight=new THREE.PointLight(0xffc477,25,12);
+warmLight.position.set(2,4,3);
 scene.add(warmLight);
+
+const interiorLight=new THREE.PointLight(0xffc477,0,7);
+interiorLight.position.set(0,2,0);
+scene.add(interiorLight);
 
 /* MATERIALES */
 
-const red=new THREE.MeshPhysicalMaterial({
-    color:'#850e17',
-    roughness:.3,
-    metalness:.08,
-    clearcoat:.8
+const velvet=new THREE.MeshPhysicalMaterial({
+    color:'#700b17',
+    roughness:.83,
+    metalness:0,
+    sheen:1,
+    sheenColor:new THREE.Color('#c34a55'),
+    sheenRoughness:.65,
+    clearcoat:.08
 });
 
-const darkRed=new THREE.MeshPhysicalMaterial({
-    color:'#570912',
-    roughness:.4
+const velvetDark=new THREE.MeshPhysicalMaterial({
+    color:'#420710',
+    roughness:.9
 });
 
-const gold=new THREE.MeshStandardMaterial({
-    color:'#d5ad55',
-    metalness:.8,
-    roughness:.22
+const gold=new THREE.MeshPhysicalMaterial({
+    color:'#c9a04d',
+    metalness:.82,
+    roughness:.24,
+    clearcoat:.5
+});
+
+const goldLight=new THREE.MeshStandardMaterial({
+    color:'#f2d38b',
+    metalness:.72,
+    roughness:.2
+});
+
+const satin=new THREE.MeshPhysicalMaterial({
+    color:'#a81728',
+    roughness:.28,
+    metalness:.2,
+    sheen:1,
+    sheenColor:new THREE.Color('#ff9c9c')
 });
 
 const cream=new THREE.MeshStandardMaterial({
     color:'#f5e8d0',
-    roughness:.65
+    roughness:.72
 });
 
-const black=new THREE.MeshStandardMaterial({
-    color:'#202124',
-    metalness:.3,
-    roughness:.25
+const black=new THREE.MeshPhysicalMaterial({
+    color:'#171719',
+    roughness:.3,
+    metalness:.25,
+    clearcoat:.8
 });
 
-/* REGALO */
-
-const gift=new THREE.Group();
-scene.add(gift);
+/* FUNCIONES */
 
 function rounded(parent,w,h,d,material,x,y,z,r=.04){
     const mesh=new THREE.Mesh(
-        new RoundedBoxGeometry(w,h,d,4,r),
+        new RoundedBoxGeometry(w,h,d,5,r),
         material
     );
 
     mesh.position.set(x,y,z);
     mesh.castShadow=true;
     mesh.receiveShadow=true;
+
+    parent.add(mesh);
+    return mesh;
+}
+
+function tube(parent,points,radius,material){
+    const curve=new THREE.CatmullRomCurve3(points);
+
+    const mesh=new THREE.Mesh(
+        new THREE.TubeGeometry(curve,100,radius,12,false),
+        material
+    );
+
+    mesh.castShadow=true;
     parent.add(mesh);
 
     return mesh;
 }
 
-/* CAJA */
+/* GRUPO DEL REGALO */
 
-const W=2.5;
-const D=2.5;
+const gift=new THREE.Group();
+scene.add(gift);
+
+const W=2.65;
+const D=2.45;
 const H=1.65;
-const wall=.16;
+const wall=.14;
 
-rounded(gift,W,.18,D,red,0,.09,0,.06);
+/* BASE */
 
-rounded(gift,W,H,wall,red,0,H/2,-D/2+wall/2,.04);
-rounded(gift,W,H,wall,red,0,H/2,D/2-wall/2,.04);
-rounded(gift,wall,H,D-2*wall,red,-W/2+wall/2,H/2,0,.04);
-rounded(gift,wall,H,D-2*wall,red,W/2-wall/2,H/2,0,.04);
+rounded(gift,W,.2,D,velvet,0,.1,0,.07);
 
-rounded(gift,2.15,.025,2.15,darkRed,0,.2,0,.02);
+/* PAREDES EXTERIORES */
 
-/* CINTAS */
+rounded(gift,W,H,wall,velvet,0,H/2,-D/2+wall/2,.055);
+rounded(gift,W,H,wall,velvet,0,H/2,D/2-wall/2,.055);
+rounded(gift,wall,H,D-wall*2,velvet,-W/2+wall/2,H/2,0,.05);
+rounded(gift,wall,H,D-wall*2,velvet,W/2-wall/2,H/2,0,.05);
 
-rounded(gift,.34,H,.035,gold,0,H/2,D/2+.02);
-rounded(gift,.035,H,.34,gold,W/2+.02,H/2,0);
-rounded(gift,.34,.035,D,gold,0,.2,0);
+/* INTERIOR */
 
-/* TAPA */
+rounded(gift,W-.28,.06,D-.28,velvetDark,0,.22,0,.025);
+
+/* FORRO INTERIOR */
+
+rounded(gift,W-.28,.035,wall/2,gold,0,.25,-D/2+.16,.01);
+rounded(gift,W-.28,.035,wall/2,gold,0,.25,D/2-.16,.01);
+
+/* BORDES DORADOS */
+
+rounded(gift,W+.015,.035,.035,gold,0,.2,D/2+.01,.012);
+rounded(gift,W+.015,.035,.035,gold,0,.2,-D/2-.01,.012);
+rounded(gift,.035,.035,D-.2,gold,-W/2-.01,.2,0,.012);
+rounded(gift,.035,.035,D-.2,gold,W/2+.01,.2,0,.012);
+
+/* CINTAS DE SATÉN */
+
+rounded(gift,.36,H,.045,satin,0,H/2,D/2+.025,.025);
+rounded(gift,.045,H,.36,satin,W/2+.025,H/2,0,.025);
+
+/* PEQUEÑOS DETALLES METÁLICOS */
+
+rounded(gift,.39,.025,D,gold,0,.22,0,.01);
+
+/* TAPA CON BISAGRA */
 
 const hinge=new THREE.Group();
 hinge.position.set(0,H,-D/2);
 gift.add(hinge);
 
-rounded(hinge,W+.12,.3,D+.12,red,0,.15,D/2,.06);
-rounded(hinge,.36,.025,D+.08,gold,0,.31,D/2,.01);
+rounded(hinge,W+.16,.28,D+.16,velvet,0,.14,D/2,.065);
 
-/* MOÑO */
+/* FORRO INTERIOR DE LA TAPA */
+
+rounded(hinge,W-.22,.025,D-.22,velvetDark,0,.29,D/2,.025);
+
+/* BORDE DE LA TAPA */
+
+rounded(hinge,W+.12,.035,.035,gold,0,.28,D+.075,.012);
+rounded(hinge,W+.12,.035,.035,gold,0,.28,.075,.012);
+
+/* CINTA SOBRE LA TAPA */
+
+rounded(hinge,.36,.025,D+.12,satin,0,.31,D/2,.015);
+
+/* MOÑO DE SATÉN */
 
 const bow=new THREE.Group();
-bow.position.set(0,.35,D/2);
+bow.position.set(0,.39,D/2);
 hinge.add(bow);
 
-function bowLoop(side){
+function makeBowLoop(side){
     const points=[];
 
-    for(let i=0;i<=100;i++){
-        const t=i/100*Math.PI*2;
+    for(let i=0;i<=120;i++){
+        const t=i/120*Math.PI*2;
 
         points.push(new THREE.Vector3(
-            side*(.35+.35*Math.cos(t)),
-            .15+.09*Math.sin(t*2),
-            .25*Math.sin(t)
+            side*(.12+.39*Math.cos(t)),
+            .12+.15*Math.sin(t),
+            .24*Math.sin(t)
         ));
     }
 
     const curve=new THREE.CatmullRomCurve3(points,true);
 
-    const mesh=new THREE.Mesh(
-        new THREE.TubeGeometry(curve,100,.085,12,true),
-        gold
+    const loop=new THREE.Mesh(
+        new THREE.TubeGeometry(curve,120,.075,16,true),
+        satin
     );
 
-    mesh.castShadow=true;
-    bow.add(mesh);
+    loop.castShadow=true;
+    bow.add(loop);
+
+    const center=new THREE.Mesh(
+        new THREE.SphereGeometry(.035,16,12),
+        goldLight
+    );
+
+    center.position.set(side*.12,.12,0);
+    bow.add(center);
 }
 
-bowLoop(-1);
-bowLoop(1);
+makeBowLoop(-1);
+makeBowLoop(1);
 
-const knot=new THREE.Mesh(
-    new THREE.SphereGeometry(.16,24,20),
-    gold
-);
+/* NUDO DEL MOÑO */
 
-knot.position.set(0,.16,0);
-bow.add(knot);
+const knot=rounded(bow,.3,.22,.2,gold,0,.12,0,.065);
 
-/* ÓRBITA DE OBJETOS */
+/* COLAS DEL MOÑO */
 
-const orbit=new THREE.Group();
-gift.add(orbit);
+const tail1=rounded(bow,.2,.48,.045,satin,-.25,-.15,.12,.035);
+tail1.rotation.z=-.3;
 
-/* ANILLO DORADO DECORATIVO */
+const tail2=rounded(bow,.2,.48,.045,satin,.25,-.15,.12,.035);
+tail2.rotation.z=.3;
 
-const ring=new THREE.Mesh(
-    new THREE.TorusGeometry(1.85,.012,8,100),
-    gold
-);
+/* GRUPO INDEPENDIENTE DE OBJETOS */
 
-ring.rotation.x=Math.PI/2;
-ring.position.y=2.65;
-orbit.add(ring);
-
-/* OBJETOS */
+const floatingObjects=new THREE.Group();
+scene.add(floatingObjects);
 
 const objects=[];
+const pickMeshes=[];
 
-function makeClickable(group,url,label){
+let selectedObject=null;
+
+/* CONTORNO LUMINOSO */
+
+function addHighlight(group){
+    const halos=[];
+
+    group.traverse(child=>{
+        if(!child.isMesh)return;
+
+        pickMeshes.push(child);
+
+        const material=new THREE.MeshBasicMaterial({
+            color:0xffcf70,
+            side:THREE.BackSide,
+            transparent:true,
+            opacity:.95,
+            depthWrite:false
+        });
+
+        const halo=new THREE.Mesh(child.geometry,material);
+        halo.scale.setScalar(1.09);
+        halo.visible=false;
+        halo.renderOrder=5;
+
+        child.add(halo);
+        halos.push(halo);
+    });
+
+    group.userData.halos=halos;
+}
+
+function makeClickable(group,url,label,target){
     group.userData.destination=url;
     group.userData.label=label;
 
-    orbit.add(group);
+    group.userData.target=target.clone();
+
+    group.position.set(target.x*.2,.65,.7);
+
+    floatingObjects.add(group);
     objects.push(group);
+
+    addHighlight(group);
 
     return group;
 }
 
-/* AURICULARES */
+/* AURICULARES 3D */
 
 const headphones=new THREE.Group();
 
-const headBand=new THREE.Mesh(
-    new THREE.TorusGeometry(.42,.065,16,64,Math.PI),
+const band=new THREE.Mesh(
+    new THREE.TorusGeometry(.43,.075,20,64,Math.PI),
     black
 );
 
-headBand.rotation.z=Math.PI;
-headBand.position.y=.48;
-headphones.add(headBand);
+band.rotation.z=Math.PI;
+band.position.y=.42;
+headphones.add(band);
 
 for(const side of [-1,1]){
+    const arm=rounded(
+        headphones,.095,.27,.11,black,
+        side*.42,.3,0,.035
+    );
+
+    arm.rotation.z=side*.12;
+
     const cup=new THREE.Mesh(
-        new THREE.CylinderGeometry(.16,.16,.13,32),
+        new THREE.CylinderGeometry(.19,.19,.15,40),
         black
     );
 
     cup.rotation.x=Math.PI/2;
-    cup.position.set(side*.42,.43,0);
+    cup.position.set(side*.43,.05,.015);
     headphones.add(cup);
 
     const cushion=new THREE.Mesh(
-        new THREE.CylinderGeometry(.12,.12,.14,32),
+        new THREE.TorusGeometry(.145,.035,16,40),
         gold
     );
 
-    cushion.rotation.x=Math.PI/2;
-    cushion.position.set(side*.42,.43,.08);
+    cushion.position.set(side*.43,.05,.105);
     headphones.add(cushion);
 }
 
-headphones.scale.setScalar(1.15);
-headphones.position.set(-1.85,2.65,0);
-headphones.rotation.y=-.3;
+headphones.scale.setScalar(.88);
 
-makeClickable(headphones,'auriculares.html','AURICULARES');
-
-/* CÁMARA */
-
-const cameraItem=new THREE.Group();
-
-rounded(cameraItem,.75,.48,.35,black,0,0,0,.07);
-
-const lens=new THREE.Mesh(
-    new THREE.CylinderGeometry(.2,.2,.18,40),
-    gold
+makeClickable(
+    headphones,
+    'auriculares.html',
+    'AURICULARES',
+    new THREE.Vector3(-1.65,2.85,2.15)
 );
 
-lens.rotation.x=Math.PI/2;
-lens.position.set(0,0,.24);
-cameraItem.add(lens);
-
-const glass=new THREE.Mesh(
-    new THREE.CylinderGeometry(.14,.14,.04,40),
-    new THREE.MeshPhysicalMaterial({
-        color:'#426b83',
-        metalness:.6,
-        roughness:.12
-    })
-);
-
-glass.rotation.x=Math.PI/2;
-glass.position.set(0,0,.35);
-cameraItem.add(glass);
-
-rounded(cameraItem,.2,.1,.12,gold,-.22,.3,0,.02);
-
-cameraItem.position.set(0,2.65,1.85);
-cameraItem.rotation.y=-.4;
-
-makeClickable(cameraItem,'camara.html','CÁMARA');
-
-/* CARTA */
+/* CARTA Y SOBRE */
 
 const letter=new THREE.Group();
 
-rounded(letter,.72,.9,.055,cream,0,0,0,.025);
+/* SOBRE */
+
+rounded(letter,.9,.65,.055,velvetDark,0,-.05,-.05,.025);
+
+/* CARTA */
+
+rounded(letter,.75,1.05,.045,cream,0,.2,.015,.02);
+
+/* LÍNEAS */
 
 for(let i=0;i<4;i++){
-    rounded(letter,.43,.012,.012,gold,0,.22-i*.12,.035,.002);
+    rounded(
+        letter,.43,.012,.012,gold,
+        0,.36-i*.13,.045,.003
+    );
 }
 
+/* SELLO */
+
 const seal=new THREE.Mesh(
-    new THREE.SphereGeometry(.09,24,16),
-    red
+    new THREE.CylinderGeometry(.105,.105,.035,40),
+    gold
 );
 
-seal.position.set(0,-.32,.05);
+seal.position.set(0,-.15,.09);
 letter.add(seal);
 
-letter.position.set(1.85,2.65,0);
-letter.rotation.set(-.15,.2,-.12);
+const sealCenter=new THREE.Mesh(
+    new THREE.SphereGeometry(.07,24,20),
+    velvet
+);
 
-makeClickable(letter,'carta.html','CARTA');
+sealCenter.position.set(0,-.15,.12);
+letter.add(sealCenter);
 
-/* LUZ DE LOS OBJETOS */
+/* TRIÁNGULO DEL SOBRE */
 
-const glow=new THREE.PointLight(0xffc477,0,7);
-glow.position.set(0,2.7,0);
-gift.add(glow);
+const envelopeShape=new THREE.Shape();
+envelopeShape.moveTo(-.45,-.05);
+envelopeShape.lineTo(0,-.38);
+envelopeShape.lineTo(.45,-.05);
+envelopeShape.lineTo(-.45,-.05);
 
-/* SUELO */
+const envelopeGeometry=new THREE.ShapeGeometry(envelopeShape);
+
+const envelopeFlap=new THREE.Mesh(
+    envelopeGeometry,
+    gold
+);
+
+envelopeFlap.position.z=.1;
+letter.add(envelopeFlap);
+
+letter.rotation.z=-.08;
+
+makeClickable(
+    letter,
+    'carta.html',
+    'CARTA',
+    new THREE.Vector3(0,2.85,2.15)
+);
+
+/* FOTOGRAFÍAS REPRESENTATIVAS */
+
+const photos=new THREE.Group();
+
+const photoColors=[
+    '#c5a89a',
+    '#7b858b',
+    '#b9a77b'
+];
+
+for(let i=0;i<3;i++){
+    const photo=new THREE.Group();
+
+    rounded(
+        photo,.72,.95,.045,cream,
+        0,0,0,.025
+    );
+
+    const imageMaterial=new THREE.MeshStandardMaterial({
+        color:photoColors[i],
+        roughness:.85
+    });
+
+    rounded(
+        photo,.62,.66,.018,imageMaterial,
+        0,.105,.03,.012
+    );
+
+    rounded(
+        photo,.3,.018,.012,gold,
+        0,-.36,.035,.003
+    );
+
+    photo.position.x=(i-1)*.13;
+    photo.position.z=i*.025;
+    photo.rotation.z=(i-1)*.12;
+
+    photos.add(photo);
+}
+
+photos.scale.setScalar(1.05);
+
+makeClickable(
+    photos,
+    'fotos.html',
+    'FOTOGRAFÍAS',
+    new THREE.Vector3(1.65,2.85,2.15)
+);
+
+/* LUZ DE APERTURA */
+
+const openingGlow=new THREE.PointLight(0xffc477,0,9);
+openingGlow.position.set(0,2.1,1);
+scene.add(openingGlow);
+
+/* SUELO Y SOMBRA */
 
 const floor=new THREE.Mesh(
     new THREE.PlaneGeometry(100,100),
-    new THREE.ShadowMaterial({opacity:.16})
+    new THREE.ShadowMaterial({opacity:.18})
 );
 
 floor.rotation.x=-Math.PI/2;
-floor.position.y=-.03;
+floor.position.y=-.025;
 floor.receiveShadow=true;
 scene.add(floor);
+
+/* SOMBRA SUAVE */
+
+const shadow=new THREE.Mesh(
+    new THREE.CircleGeometry(2.1,64),
+    new THREE.MeshBasicMaterial({
+        color:0x5b2525,
+        transparent:true,
+        opacity:.055
+    })
+);
+
+shadow.rotation.x=-Math.PI/2;
+shadow.position.y=-.015;
+scene.add(shadow);
 
 /* ESTADO */
 
 let opened=false;
-let targetLid=0;
 let currentLid=0;
+let targetLid=0;
 
 let rotation=0;
 let dragging=false;
 let moved=false;
-let previousX=0;
 let pointerDown=false;
+let previousX=0;
+let previousY=0;
 
-orbit.visible=false;
+let openingProgress=0;
 
-/* ABRIR Y CERRAR */
+floatingObjects.visible=false;
+
+/* ABRIR */
 
 function toggleGift(){
     opened=!opened;
 
-    targetLid=opened?-1.65:0;
-    orbit.visible=opened;
+    targetLid=opened?-1.75:0;
 
-    instruction.textContent=opened
-        ?'SELECCIONÁ UN OBJETO · ARRASTRÁ PARA GIRAR LA ÓRBITA'
-        :'TOCÁ EL REGALO PARA ABRIRLO · ARRASTRÁ PARA GIRARLO';
+    if(opened){
+        floatingObjects.visible=true;
+
+        instruction.textContent=
+        'TOCÁ UN OBJETO PARA ILUMINARLO · TOCALO OTRA VEZ PARA ENTRAR';
+
+    }else{
+        selectedObject=null;
+
+        objects.forEach(obj=>{
+            obj.userData.halos.forEach(h=>h.visible=false);
+        });
+
+        instruction.textContent=
+        'TOCÁ EL REGALO PARA ABRIRLO · ARRASTRÁ PARA GIRARLO';
+    }
 }
 
-/* SELECCIÓN */
+/* SELECCIONAR OBJETOS */
 
 const raycaster=new THREE.Raycaster();
 const pointer=new THREE.Vector2();
@@ -472,24 +679,40 @@ function getObject(event){
 
     raycaster.setFromCamera(pointer,camera);
 
-    const hits=raycaster.intersectObjects(objects,true);
+    const hits=raycaster.intersectObjects(pickMeshes,false);
 
-    for(const hit of hits){
-        let current=hit.object;
+    if(!hits.length)return null;
 
-        while(current && !objects.includes(current)){
-            current=current.parent;
-        }
+    let current=hits[0].object;
 
-        if(current?.userData.destination){
-            return current;
-        }
+    while(current && !objects.includes(current)){
+        current=current.parent;
     }
 
-    return null;
+    return current || null;
 }
 
-/* CONTROLES TÁCTILES */
+function selectObject(object){
+    if(selectedObject===object){
+        window.location.href=object.userData.destination;
+        return;
+    }
+
+    selectedObject=object;
+
+    objects.forEach(obj=>{
+        const active=obj===object;
+
+        obj.userData.halos.forEach(halo=>{
+            halo.visible=active;
+        });
+    });
+
+    instruction.textContent=
+    object.userData.label+' · TOCÁ OTRA VEZ PARA DESCUBRIRLO';
+}
+
+/* CONTROLES */
 
 renderer.domElement.addEventListener('pointerdown',e=>{
     pointerDown=true;
@@ -497,6 +720,7 @@ renderer.domElement.addEventListener('pointerdown',e=>{
     moved=false;
 
     previousX=e.clientX;
+    previousY=e.clientY;
 
     renderer.domElement.setPointerCapture(e.pointerId);
 });
@@ -505,13 +729,17 @@ renderer.domElement.addEventListener('pointermove',e=>{
     if(!dragging)return;
 
     const dx=e.clientX-previousX;
+    const dy=e.clientY-previousY;
 
-    if(Math.abs(dx)>3)moved=true;
+    if(Math.abs(dx)+Math.abs(dy)>4)moved=true;
 
-    rotation+=dx*.009;
-    gift.rotation.y=rotation;
+    if(!opened){
+        rotation+=dx*.008;
+        gift.rotation.y=rotation;
+    }
 
     previousX=e.clientX;
+    previousY=e.clientY;
 });
 
 renderer.domElement.addEventListener('pointerup',e=>{
@@ -520,16 +748,17 @@ renderer.domElement.addEventListener('pointerup',e=>{
     pointerDown=false;
     dragging=false;
 
-    if(!moved){
-        if(opened){
-            const selected=getObject(e);
+    if(moved)return;
 
-            if(selected){
-                window.location.href=selected.userData.destination;
-            }
-        }else{
-            toggleGift();
-        }
+    if(!opened){
+        toggleGift();
+        return;
+    }
+
+    const object=getObject(e);
+
+    if(object){
+        selectObject(object);
     }
 });
 
@@ -562,36 +791,62 @@ function animate(){
 
     const time=clock.getElapsedTime();
 
-    currentLid+=(targetLid-currentLid)*.065;
+    currentLid+=(targetLid-currentLid)*.055;
     hinge.rotation.x=currentLid;
 
-    gift.position.y=Math.sin(time*1.2)*.025;
+    gift.position.y=Math.sin(time*1.1)*.018;
+
+    openingProgress=THREE.MathUtils.lerp(
+        openingProgress,
+        opened?1:0,
+        .045
+    );
+
+    openingGlow.intensity=openingProgress*28;
+    interiorLight.intensity=openingProgress*15;
+
+    /* SALIDA DE LOS OBJETOS */
+
+    objects.forEach((obj,index)=>{
+        const target=obj.userData.target;
+
+        const startY=.65;
+        const startZ=.7;
+
+        const targetY=target.y;
+        const targetZ=target.z;
+
+        obj.position.x=THREE.MathUtils.lerp(
+            obj.position.x,
+            opened?target.x:target.x*.2,
+            .045
+        );
+
+        obj.position.y=THREE.MathUtils.lerp(
+            obj.position.y,
+            opened?targetY:startY,
+            .045
+        );
+
+        obj.position.z=THREE.MathUtils.lerp(
+            obj.position.z,
+            opened?targetZ:startZ,
+            .045
+        );
+
+        const floatAmount=Math.sin(time*1.5+index*2)*.055;
+
+        if(opened){
+            obj.position.y+=floatAmount*.035;
+            obj.rotation.y=Math.sin(time*.7+index)*.035;
+
+            obj.rotation.z=
+                Math.sin(time*.8+index)*.018;
+        }
+    });
 
     if(opened){
-
-        /* TODA LA ÓRBITA GIRA */
-
-        orbit.rotation.y+=.006;
-
-        /* OBJETOS FLOTANDO */
-
-        headphones.position.y=
-            2.65+Math.sin(time*1.7)*.12;
-
-        cameraItem.position.y=
-            2.65+Math.sin(time*1.7+2)*.12;
-
-        letter.position.y=
-            2.65+Math.sin(time*1.7+4)*.12;
-
-        headphones.rotation.y+=.009;
-        cameraItem.rotation.y-=.006;
-        letter.rotation.z=Math.sin(time)*.04-.12;
-
-        glow.intensity=35+Math.sin(time*2)*8;
-
-    }else{
-        glow.intensity=0;
+        openingGlow.position.y=2.1+Math.sin(time)*.08;
     }
 
     renderer.render(scene,camera);
